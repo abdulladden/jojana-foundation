@@ -1,0 +1,182 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us | JOJANA FOUNDATION</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,sans-serif;color:#263238;background:#fff;line-height:1.7}
+header{background:#12345a;color:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:Poppins,sans-serif;font-size:21px;font-weight:700}
+.menu-button{background:#f5b82e;color:#12345a;border:0;padding:9px 15px;border-radius:6px;font-size:22px;cursor:pointer}
+nav{display:none;background:#12345a;padding:10px 6% 25px}
+nav.open{display:block}
+nav a{display:block;color:white;text-decoration:none;padding:10px 0;border-bottom:1px solid #ffffff30}
+nav a:hover{color:#f5b82e}
+.hero{background:linear-gradient(#12345acc,#12345acc),url('images/community-support.jpg') center/cover;min-height:260px;display:flex;align-items:center;justify-content:center;text-align:center;color:white;padding:45px 20px}
+.hero h1{font-family:Poppins,sans-serif;font-size:38px}
+.hero p{margin-top:10px}
+.container{max-width:1100px;margin:auto;padding:55px 6%}
+.intro{text-align:center;max-width:750px;margin:0 auto 35px}
+h2{font-family:Poppins,sans-serif;color:#12345a;margin-bottom:15px}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.contact-card{background:#f3f7fa;padding:25px;border-radius:12px;border-top:4px solid #f5b82e}
+.contact-card h3{font-family:Poppins,sans-serif;color:#12345a;margin-bottom:10px}
+.contact-card a{color:#176b53;overflow-wrap:anywhere}
+.notice{background:#fff7df;padding:20px;border-radius:10px;margin-top:30px}
+form{margin-top:35px;background:#f3f7fa;padding:28px;border-radius:12px}
+form label{display:block;font-weight:600;margin:14px 0 5px}
+input,textarea,select{width:100%;padding:12px;border:1px solid #ccd4dc;border-radius:6px;font:inherit}
+textarea{min-height:130px;resize:vertical}
+.submit{background:#12345a;color:white;border:0;padding:13px 23px;border-radius:6px;margin-top:18px;cursor:pointer;font-weight:700}
+footer{background:#102b49;color:white;padding:30px 6%;text-align:center}
+footer a{color:#f5c34c}
+footer p{margin:7px 0}
+@media(max-width:600px){.hero h1{font-size:30px}header{padding:15px 5%}.logo{font-size:17px}}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">JOJANA FOUNDATION</div>
+
+<div style="display:flex;align-items:center;gap:10px">
+<button id="languageButton" onclick="toggleLanguage()" style="padding:8px 12px;cursor:pointer">DE</button>
+<button class="menu-button" onclick="toggleMenu()" aria-label="Open navigation menu">☰</button>
+</div>
+</header>
+<nav id="mainMenu">
+<a href="index.html" data-en="Home" data-de="Startseite">Home</a>
+<a href="about.html" data-en="About Us" data-de="Über uns">About Us</a>
+<a href="mission.html" data-en="Mission & Vision" data-de="Mission & Vision">Mission & Vision</a>
+<a href="children.html" data-en="Who We Help" data-de="Wen wir unterstützen">Who We Help</a>
+<a href="programmes.html" data-en="Our Programmes" data-de="Unsere Programme">Our Programmes</a>
+<a href="activities.html" data-en="Activities" data-de="Aktivitäten">Activities</a>
+<a href="donate.html" data-en="Donate" data-de="Spenden">Donate</a>
+<a href="sponsor.html" data-en="Sponsor a Child" data-de="Kinderpatenschaft">Sponsor a Child</a>
+<a href="involved.html" data-en="Get Involved" data-de="Mitmachen">Get Involved</a>
+<a href="contact.html" data-en="Contact Us" data-de="Kontakt">Contact Us</a>
+</nav>
+
+<section class="hero">
+<div>
+<h1 data-en="Contact Us" data-de="Kontaktieren Sie uns">Contact Us</h1>
+<p data-en="We would be glad to hear from you." data-de="Wir freuen uns, von Ihnen zu hören.">We would be glad to hear from you.</p>
+</div>
+</section>
+
+<main class="container">
+<div class="intro">
+<h2 data-en="Get in Touch" data-de="Nehmen Sie Kontakt auf">Get in Touch</h2>
+<p data-en="Whether you are interested in our vision, future partnerships, volunteering or supporting our work, you are welcome to contact JOJANA FOUNDATION." data-de="Ob Sie sich für unsere Vision, zukünftige Partnerschaften, Freiwilligenarbeit oder die Unterstützung unserer Arbeit interessieren – Sie können JOJANA FOUNDATION gerne kontaktieren.">
+Whether you are interested in our vision, future partnerships, volunteering or supporting our work, you are welcome to contact JOJANA FOUNDATION.
+</p>
+</div>
+
+<div class="contact-grid">
+<div class="contact-card">
+<h3 data-en="Email Address" data-de="E-Mail-Adresse">Email Address</h3>
+<p><a href="mailto:jojanafoundation@gmail.com">jojanafoundation@gmail.com</a></p>
+</div>
+
+<div class="contact-card">
+<h3 data-en="Phone / WhatsApp" data-de="Telefon / WhatsApp">Phone / WhatsApp</h3>
+<p><a href="tel:+4915214965490">+49 1521 4965490</a></p>
+<p><a href="https://wa.me/4915214965490" target="_blank" rel="noopener noreferrer">WhatsApp</a></p>
+</div>
+
+<div class="contact-card">
+<h3 data-en="Location" data-de="Standort">Location</h3>
+<p data-en="Uganda" data-de="Uganda">Uganda</p>
+</div>
+</div>
+
+<div class="notice">
+<strong data-en="Please Note" data-de="Bitte beachten Sie">Please Note</strong>
+<p data-en="JOJANA FOUNDATION is currently being established. Our programmes, volunteering opportunities and official donation arrangements are not yet open. Please contact us to express interest or discuss future partnership opportunities." data-de="JOJANA FOUNDATION befindet sich derzeit im Aufbau. Unsere Programme, Freiwilligenmöglichkeiten und offiziellen Spendenangebote sind noch nicht geöffnet. Kontaktieren Sie uns gerne, um Ihr Interesse zu bekunden oder zukünftige Partnerschaften zu besprechen.">
+JOJANA FOUNDATION is currently being established. Our programmes, volunteering opportunities and official donation arrangements are not yet open. Please contact us to express interest or discuss future partnership opportunities.
+</p>
+</div>
+
+<form onsubmit="sendEnquiry(event)">
+<h2 data-en="Send Us an Enquiry" data-de="Senden Sie uns eine Anfrage">Send Us an Enquiry</h2>
+
+<label for="name" data-en="Your Name" data-de="Ihr Name">Your Name</label>
+<input id="name" type="text" required>
+
+<label for="email" data-en="Your Email" data-de="Ihre E-Mail-Adresse">Your Email</label>
+<input id="email" type="email" required>
+
+<label for="subject" data-en="Subject" data-de="Betreff">Subject</label>
+<select id="subject" required>
+<option value="" data-en="Choose a subject" data-de="Thema auswählen">Choose a subject</option>
+<option value="General Enquiry" data-en="General Enquiry" data-de="Allgemeine Anfrage">General Enquiry</option>
+<option value="Partnership" data-en="Partnership" data-de="Partnerschaft">Partnership</option>
+<option value="Volunteering" data-en="Volunteering" data-de="Freiwilligenarbeit">Volunteering</option>
+<option value="Sponsorship" data-en="Sponsorship" data-de="Patenschaft">Sponsorship</option>
+<option value="Other" data-en="Other" data-de="Sonstiges">Other</option>
+</select>
+
+<label for="message" data-en="Your Message" data-de="Ihre Nachricht">Your Message</label>
+<textarea id="message" required></textarea>
+
+<button class="submit" type="submit" data-en="Send Enquiry" data-de="Anfrage senden">Send Enquiry</button>
+<p style="font-size:13px;margin-top:12px" data-en="Your email application will open with your enquiry ready to send." data-de="Ihr E-Mail-Programm wird mit Ihrer vorbereiteten Anfrage geöffnet.">Your email application will open with your enquiry ready to send.</p>
+</form>
+</main>
+
+<footer>
+<p><strong>JOJANA FOUNDATION</strong> — Transforming Lives</p>
+<p>Email: <a href="mailto:jojanafoundation@gmail.com">jojanafoundation@gmail.com</a></p>
+<p>Phone: <a href="tel:+4915214965490">+49 1521 4965490</a></p>
+<p>Uganda</p>
+<p>© 2026 JOJANA FOUNDATION. All rights reserved.</p>
+</footer>
+
+<script>
+function toggleMenu(){
+document.getElementById("mainMenu").classList.toggle("open");
+}
+
+function setLanguage(language){
+document.querySelectorAll("[data-en]").forEach(element=>{
+element.textContent=element.getAttribute("data-"+language);
+});
+
+document.documentElement.lang=language;
+localStorage.setItem("jojanaLanguage",language);
+
+document.getElementById("languageButton").textContent =
+language === "en" ? "DE" : "EN";
+}
+
+function toggleLanguage(){
+const currentLanguage=document.documentElement.lang;
+setLanguage(currentLanguage==="en"?"de":"en");
+}
+function sendEnquiry(event){
+event.preventDefault();
+
+const name=document.getElementById("name").value;
+const email=document.getElementById("email").value;
+const subject=document.getElementById("subject").value;
+const message=document.getElementById("message").value;
+
+const body="Name: "+name+"\nEmail: "+email+"\n\n"+message;
+const mailto="mailto:jojanafoundation@gmail.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+
+window.location.href=mailto;
+}
+
+const savedLanguage=localStorage.getItem("jojanaLanguage")||"en";
+if(savedLanguage==="de") setLanguage("de");
+</script>
+
+</body>
+</html>

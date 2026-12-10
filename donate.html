@@ -1,0 +1,667 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Donate | JOJANA FOUNDATION</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    color: #243447;
+    background: #f7f9fc;
+    scroll-behavior: smooth;
+}
+
+h1, h2, h3, button, a {
+    font-family: 'Poppins', sans-serif;
+}
+
+header {
+    background: #102b50;
+    color: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.logo span { color: #ffc83d; }
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: 600;
+}
+#languageButton {
+    background: #ffc83d;
+    color: #102b50;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+}
+.hero {
+    min-height: 490px;
+    padding: 90px 8%;
+    display: flex;
+    align-items: center;
+    color: white;
+    background:
+      linear-gradient(90deg, rgba(9,32,61,.92), rgba(9,32,61,.45)),
+      url('images/community-support.jpg') center/cover;
+}
+
+.hero-content { max-width: 650px; }
+
+.hero h1 {
+    font-size: clamp(38px, 6vw, 62px);
+    line-height: 1.15;
+    margin: 15px 0;
+}
+
+.hero p {
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+.tag {
+    color: #ffc83d;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.button {
+    display: inline-block;
+    background: #ffc83d;
+    color: #102b50;
+    padding: 15px 27px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 700;
+    margin-top: 15px;
+    transition: .3s ease;
+}
+
+.button:hover {
+    background: #16834a;
+    color: white;
+    transform: translateY(-4px);
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 75px 7%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-title h2 {
+    color: #102b50;
+    font-size: 32px;
+}
+
+.section-title p {
+    line-height: 1.8;
+    color: #64748b;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(16,43,80,.08);
+    transition: .35s ease;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(16,43,80,.15);
+}
+
+.card .symbol {
+    font-size: 35px;
+}
+
+.card h3 { color: #102b50; }
+
+.card p {
+    line-height: 1.8;
+    color: #64748b;
+}
+
+.notice {
+    background: #fff4d6;
+    border-left: 5px solid #f5b82e;
+    padding: 25px;
+    border-radius: 12px;
+    line-height: 1.8;
+    margin-top: 35px;
+}
+
+.contact {
+    background: #eaf4ee;
+    text-align: center;
+    padding: 65px 7%;
+}
+
+.contact h2 { color: #102b50; }
+
+.contact p {
+    max-width: 650px;
+    margin: 15px auto;
+    line-height: 1.8;
+}
+
+footer {
+    background: #102b50;
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+    line-height: 1.8;
+}
+
+footer span { color: #ffc83d; }
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media(max-width: 800px) {
+    .cards { grid-template-columns: 1fr; }
+    header { justify-content: center; text-align: center; }
+    nav a { margin: 0 8px; }
+    .hero { min-height: 420px; }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation: none !important;
+        transition: none !important;
+    }
+    .reveal { opacity: 1; transform: none; }
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.menu-toggle {
+    background: #ffc83d;
+    color: #102b50;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.main-menu {
+    position: fixed;
+    top: 0;
+    right: -350px;
+    width: 320px;
+    max-width: 85%;
+    height: 100vh;
+    background: #102b50;
+    padding: 30px;
+    z-index: 1001;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: right 0.4s ease;
+    overflow-y: auto;
+}
+
+.main-menu.active {
+    right: 0;
+}
+
+.menu-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+    margin-bottom: 20px;
+}
+
+.menu-heading h2 {
+    font-size: 20px;
+}
+
+.menu-close {
+    background: transparent;
+    color: white;
+    border: none;
+    font-size: 32px;
+    cursor: pointer;
+}
+
+.main-menu a {
+    color: white;
+    text-decoration: none;
+    padding: 14px;
+    border-radius: 8px;
+    transition: background 0.3s ease;
+}
+
+.main-menu a:hover {
+    background: #16834a;
+}
+
+.menu-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s ease;
+}
+
+.menu-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+</style>
+</head>
+
+<body>
+
+
+<header>
+    <div class="logo">JOJANA FOUNDATION</div>
+
+    <div class="header-actions">
+        <button id="languageButton" onclick="toggleLanguage()">
+            Deutsch
+        </button>
+
+        <button class="menu-toggle" onclick="toggleMenu()" aria-label="Open menu">
+            ☰
+        </button>
+    </div>
+</header>
+
+<div class="menu-overlay" id="menuOverlay" onclick="toggleMenu()"></div>
+
+<nav class="main-menu" id="mainMenu">
+    <div class="menu-heading">
+        <h2>Explore JOJANA</h2>
+        <button class="menu-close" onclick="toggleMenu()">×</button>
+    </div>
+
+    <a href="index.html">Home</a>
+    <a href="index.html#about">About Us</a>
+    <a href="index.html#programmes">Our Programmes</a>
+    <a href="index.html#activities">Activities</a>
+    <a href="donate.html">Donate</a>
+    <a href="sponsor.html">Sponsor a Child</a>
+    <a href="index.html#contact">Contact Us</a>
+</nav>
+<section class="hero">
+    <div class="hero-content">
+        <div class="tag">Transforming Lives</div>
+        <h1>Be Part of a Child's Brighter Future</h1>
+        <p>Your generosity can help create opportunities for vulnerable children to learn, grow and reach their potential.</p>
+        <a href="#why-donate" class="button">Discover How You Can Help</a>
+    </div>
+</section>
+
+<section class="container" id="why-donate">
+    <div class="section-title">
+        <h2>Why Your Support Matters</h2>
+        <p>We are working towards a future where every child has the opportunity to live with dignity, safety and hope.</p>
+    </div>
+
+    <div class="cards">
+        <div class="card reveal">
+            <div class="symbol">📚</div>
+            <h3>Education</h3>
+            <p>Help us work towards educational opportunities, learning materials and school support for vulnerable children.</p>
+        </div>
+
+        <div class="card reveal">
+            <div class="symbol">💚</div>
+            <h3>Health and Wellbeing</h3>
+            <p>Support our plans for healthcare, good nutrition, hygiene and children's wellbeing.</p>
+        </div>
+
+        <div class="card reveal">
+            <div class="symbol">🌱</div>
+            <h3>Growth and Development</h3>
+            <p>Help create opportunities for children to discover their abilities, build confidence and develop skills.</p>
+        </div>
+    </div>
+
+    <div class="notice">
+        <strong>Important notice:</strong> JOJANA FOUNDATION is currently being established. Official donation arrangements are not yet open. We are not currently collecting donations through this website. Please contact us to express interest or discuss future partnership opportunities.
+    </div>
+</section>
+
+<section class="container" id="donation-form">
+    <div class="section-title">
+        <h2 data-en="Make a Donation" data-de="Eine Spende machen">Make a Donation</h2>
+        <p data-en="Choose how much you would like to contribute and your preferred currency."
+           data-de="Wählen Sie Ihren Spendenbetrag und Ihre bevorzugte Währung.">
+           Choose how much you would like to contribute and your preferred currency.
+        </p>
+    </div>
+
+    <div class="card">
+        <label for="donationAmount" data-en="Donation Amount" data-de="Spendenbetrag">Donation Amount</label>
+        <input id="donationAmount" type="number" min="1" step="0.01"
+               placeholder="Enter amount"
+               style="width:100%;padding:14px;margin:10px 0 20px;border:1px solid #ccc;border-radius:8px;">
+
+        <label for="donationCurrency" data-en="Choose Currency" data-de="Währung auswählen">Choose Currency</label>
+        <select id="donationCurrency"
+                style="width:100%;padding:14px;margin:10px 0 20px;border:1px solid #ccc;border-radius:8px;">
+            <option value="UGX">UGX - Ugandan Shilling</option>
+            <option value="EUR">EUR - Euro</option>
+            <option value="USD">USD - US Dollar</option>
+            <option value="GBP">GBP - British Pound</option>
+            <option value="KES">KES - Kenyan Shilling</option>
+            <option value="TZS">TZS - Tanzanian Shilling</option>
+            <option value="RWF">RWF - Rwandan Franc</option>
+            <option value="ZAR">ZAR - South African Rand</option>
+            <option value="NGN">NGN - Nigerian Naira</option>
+            <option value="GHS">GHS - Ghanaian Cedi</option>
+            <option value="CAD">CAD - Canadian Dollar</option>
+            <option value="AUD">AUD - Australian Dollar</option>
+            <option value="CHF">CHF - Swiss Franc</option>
+            <option value="JPY">JPY - Japanese Yen</option>
+            <option value="CNY">CNY - Chinese Yuan</option>
+            <option value="INR">INR - Indian Rupee</option>
+            <option value="AED">AED - UAE Dirham</option>
+            <option value="SAR">SAR - Saudi Riyal</option>
+            <option value="SEK">SEK - Swedish Krona</option>
+            <option value="NOK">NOK - Norwegian Krone</option>
+            <option value="DKK">DKK - Danish Krone</option>
+            <option value="NZD">NZD - New Zealand Dollar</option>
+            <option value="BRL">BRL - Brazilian Real</option>
+            <option value="MXN">MXN - Mexican Peso</option>
+            <option value="SGD">SGD - Singapore Dollar</option>
+        </select>
+
+        <label for="donationFrequency" data-en="Donation Frequency" data-de="Häufigkeit der Spende">Donation Frequency</label>
+        <select id="donationFrequency"
+                style="width:100%;padding:14px;margin:10px 0 20px;border:1px solid #ccc;border-radius:8px;">
+            <option value="One-time" data-en="One-time donation" data-de="Einmalige Spende">One-time donation</option>
+            <option value="Monthly" data-en="Monthly donation" data-de="Monatliche Spende">Monthly donation</option>
+        </select>
+
+        <label for="paymentMethod" data-en="Preferred Payment Method" data-de="Bevorzugte Zahlungsmethode">Preferred Payment Method</label>
+        <select id="paymentMethod"
+                style="width:100%;padding:14px;margin:10px 0 20px;border:1px solid #ccc;border-radius:8px;">
+            <option value="Mobile Money" data-en="Mobile Money" data-de="Mobiles Bezahlen">Mobile Money</option>
+            <option value="Bank Transfer" data-en="Bank Transfer" data-de="Banküberweisung">Bank Transfer</option>
+            <option value="Debit/Credit Card" data-en="Debit or Credit Card" data-de="Debit- oder Kreditkarte">Debit or Credit Card</option>
+            <option value="Other" data-en="Other available method" data-de="Andere verfügbare Zahlungsmethode">Other available method</option>
+        </select>
+
+        <button type="button" class="button" onclick="reviewDonation()"
+                data-en="Review Donation" data-de="Spende überprüfen">
+            Review Donation
+        </button>
+
+        <div id="donationReview" class="notice" style="display:none;"></div>
+
+        <div class="notice">
+            <strong data-en="Payment notice:" data-de="Zahlungshinweis:">Payment notice:</strong>
+            <span data-en="This is currently a demonstration form. JOJANA FOUNDATION has not yet opened official donation payment arrangements. No payment will be collected."
+                  data-de="Dies ist derzeit ein Demonstrationsformular. JOJANA FOUNDATION hat noch keine offiziellen Spendenzahlungen eingerichtet. Es wird keine Zahlung eingezogen.">
+                This is currently a demonstration form. JOJANA FOUNDATIONhas not yet opened official donation payment arrangements. No payment will be collected.
+            </span>
+        </div>
+    </div>
+</section>
+
+<section class="contact">
+    <h2>Would You Like to Support Our Mission?</h2>
+    <p>We welcome enquiries from individuals, organizations and potential partners who would like to learn more about supporting our future work.</p>
+    <a href="contact.html" class="button">Contact JOJANA FOUNDATION</a>
+    <br><br>
+    <a href="index.html" style="color:#102b50;font-weight:600;">← Return to Main Website</a>
+</section>
+
+<footer>
+    <strong>JOJANA FOUNDATION</strong><br>
+    <span>Transforming Lives</span><br>
+    Uganda
+</footer>
+
+<script>
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.reveal').forEach(element => {
+    observer.observe(element);
+});
+</script>
+<script>
+let currentLanguage = "en";
+
+const translations = {
+    de: {
+        "Transforming Lives": "Leben verändern",
+        "Be Part of a Child's Brighter Future": "Seien Sie Teil einer besseren Zukunft für Kinder",
+        "Your generosity can help create opportunities for vulnerable children to learn, grow and reach their potential.": "Ihre Unterstützung kann schutzbedürftigen Kindern Chancen bieten, zu lernen, sich zu entwickeln und ihr Potenzial zu entfalten.",
+        "Discover How You Can Help": "Entdecken Sie, wie Sie helfen können",
+        "Why Your Support Matters": "Warum Ihre Unterstützung wichtig ist",
+        "We are working towards a future where every child has the opportunity to live with dignity, safety and hope.": "Wir setzen uns für eine Zukunft ein, in der jedes Kind in Würde, Sicherheit und Hoffnung leben kann.",
+        "Education": "Bildung",
+        "Help us work towards educational opportunities, learning materials and school support for vulnerable children.": "Helfen Sie uns, Bildungsangebote, Lernmaterialien und schulische Unterstützung für schutzbedürftige Kinder zu ermöglichen.",
+        "Health and Wellbeing": "Gesundheit und Wohlbefinden",
+        "Support our plans for healthcare, good nutrition, hygiene and children's wellbeing.": "Unterstützen Sie unsere Pläne für Gesundheitsversorgung, gute Ernährung, Hygiene und das Wohlbefinden der Kinder.",
+        "Growth and Development": "Wachstum und Entwicklung",
+        "Help create opportunities for children to discover their abilities, build confidence and develop skills.": "Helfen Sie dabei, Kindern Möglichkeiten zu bieten, ihre Fähigkeiten zu entdecken, Selbstvertrauen aufzubauen und Fertigkeiten zu entwickeln.",
+        "Important notice:": "Wichtiger Hinweis:",
+        "JOJANA FOUNDATION is currently being established. Official donation arrangements are not yet open. We are not currently collecting donations through this website. Please contact us to express interest or discuss future partnership opportunities.": "JOJANA FOUNDATION befindet sich derzeit im Aufbau. Offizielle Spendenmöglichkeiten sind noch nicht eingerichtet. Über diese Website werden derzeit keine Spenden gesammelt. Bitte kontaktieren Sie uns, wenn Sie Interesse haben oder zukünftige Partnerschaften besprechen möchten.",
+        "Would You Like to Support Our Mission?": "Möchten Sie unsere Mission unterstützen?",
+        "We welcome enquiries from individuals, organizations and potential partners who would like to learn more about supporting our future work.": "Wir freuen uns über Anfragen von Einzelpersonen, Organisationen und potenziellen Partnern, die mehr über die Unterstützung unserer zukünftigen Arbeit erfahren möchten.",
+        "Contact JOJANA FOUNDATION": "Kontaktieren Sie JOJANA FOUNDATION",
+        "Home": "Startseite",
+        "About Us": "Über uns",
+        "Contact": "Kontakt",
+"Make a Donation": "Spenden",
+"Choose how much you would like to contribute and your preferred currency.": "Wählen Sie den Betrag, den Sie spenden möchten, und Ihre bevorzugte Währung.",
+"Donation Amount": "Spendenbetrag",
+"Choose Currency": "Währung auswählen",
+"UGX - Ugandan Shilling": "UGX - Ugandischer Schilling",
+"EUR - Euro": "EUR - Euro",
+"USD - US Dollar": "USD - US-Dollar",
+"GBP - British Pound": "GBP - Britisches Pfund",
+"KES - Kenyan Shilling": "KES - Kenianischer Schilling",
+"TZS - Tanzanian Shilling": "TZS - Tansanischer Schilling",
+"RWF - Rwandan Franc": "RWF - Ruandischer Franc",
+"ZAR - South African Rand": "ZAR - Südafrikanischer Rand",
+"NGN - Nigerian Naira": "NGN - Nigerianischer Naira",
+"GHS - Ghanaian Cedi": "GHS - Ghanaischer Cedi",
+"CAD - Canadian Dollar": "CAD - Kanadischer Dollar",
+"AUD - Australian Dollar": "AUD - Australischer Dollar",
+"CHF - Swiss Franc": "CHF - Schweizer Franken",
+"JPY - Japanese Yen": "JPY - Japanischer Yen",
+"CNY - Chinese Yuan": "CNY - Chinesischer Yuan",
+"INR - Indian Rupee": "INR - Indische Rupie",
+"AED - UAE Dirham": "AED - VAE-Dirham",
+"SAR - Saudi Riyal": "SAR - Saudi-Riyal",
+"SEK - Swedish Krona": "SEK - Schwedische Krone",
+"NOK - Norwegian Krone": "NOK - Norwegische Krone",
+"DKK - Danish Krone": "DKK - Dänische Krone",
+"NZD - New Zealand Dollar": "NZD - Neuseeland-Dollar",
+"BRL - Brazilian Real": "BRL - Brasilianischer Real",
+"MXN - Mexican Peso": "MXN - Mexikanischer Peso",
+"SGD - Singapore Dollar": "SGD - Singapur-Dollar",
+"Donation Frequency": "Spendenhäufigkeit",
+"One-time donation": "Einmalige Spende",
+"Monthly donation": "Monatliche Spende",
+"Preferred Payment Method": "Bevorzugte Zahlungsmethode",
+"Mobile Money": "Mobile Geldüberweisung",
+"Bank Transfer": "Banküberweisung",
+"Debit or Credit Card": "Debit- oder Kreditkarte",
+"Other available method": "Andere verfügbare Zahlungsmethode",
+"Review Donation": "Spende überprüfen",
+"Payment notice:": "Zahlungshinweis:",
+"This is currently a demonstration form. JOJANA FOUNDATION has not yet opened official donation payment arrangements. No payment will be collected.": "Dies ist derzeit ein Demonstrationsformular. JOJANA FOUNDATION hat noch keine offiziellen Zahlungsmöglichkeiten für Spenden eingerichtet. Es werden keine Zahlungen entgegengenommen.",
+        "Return to Main Website": "Zurück zur Hauptwebsite"
+    }
+};
+
+
+
+function reviewDonation() {
+    const amount = document.getElementById("donationAmount").value;
+    const currency = document.getElementById("donationCurrency").value;
+    const frequency = document.getElementById("donationFrequency").value;
+    const payment = document.getElementById("paymentMethod").value;
+    const review = document.getElementById("donationReview");
+
+    if (!amount || Number(amount) <= 0) {
+        alert("Please enter a valid donation amount.");
+        return;
+    }
+
+    review.innerHTML = `
+        <h3>Donation Review</h3>
+        <p><strong>Amount:</strong> ${Number(amount).toLocaleString()} ${currency}</p>
+        <p><strong>Frequency:</strong> ${frequency}</p>
+        <p><strong>Payment Method:</strong> ${payment}</p>
+        <p>Please check your details carefully.</p>
+        <strong>No payment will be collected. Official donation arrangements are not yet open.</strong>
+    `;
+
+    review.style.display = "block";
+}
+function toggleLanguage() {
+    currentLanguage = currentLanguage === "en" ? "de" : "en";
+
+    // Translate elements with explicit English and German text
+    document.querySelectorAll("[data-en][data-de]").forEach(element => {
+        element.textContent = currentLanguage === "de"
+            ? element.dataset.de
+            : element.dataset.en;
+    });
+
+    // Translate ordinary text nodes throughout the page
+    const walker = document.createTreeWalker(
+        document.body,
+        NodeFilter.SHOW_TEXT
+    );
+
+    let node;
+    while (node = walker.nextNode()) {
+        const parent = node.parentElement;
+
+        if (
+            parent.closest("[data-en][data-de]") ||
+            parent.closest("script, style, option")
+        ) {
+            continue;
+        }
+
+        if (!node.__originalText) {
+            node.__originalText = node.textContent;
+        }
+
+        const original = node.__originalText.trim();
+
+        if (original) {
+            const translated = translations.de[original];
+
+            if (currentLanguage === "de" && translated) {
+                node.textContent = node.__originalText.replace(
+                    original,
+                    translated
+                );
+            } else if (currentLanguage === "en") {
+                node.textContent = node.__originalText;
+            }
+        }
+    }
+
+    // Translate dropdown options
+    document.querySelectorAll("select option").forEach(option => {
+        if (!option.dataset.original) {
+            option.dataset.original = option.textContent;
+        }
+
+        const original = option.dataset.original.trim();
+
+        option.textContent = currentLanguage === "de"
+            ? (translations.de[original] || original)
+            : option.dataset.original;
+    });
+
+    // Translate input placeholders
+    document.querySelectorAll("input, textarea").forEach(field => {
+        if (!field.dataset.originalPlaceholder) {
+            field.dataset.originalPlaceholder = field.placeholder;
+        }
+
+        field.placeholder = currentLanguage === "de"
+            ? (translations.de[field.dataset.originalPlaceholder] || field.dataset.originalPlaceholder)
+            : field.dataset.originalPlaceholder;
+    });
+
+    document.getElementById("languageButton").textContent =
+        currentLanguage === "en" ? "Deutsch" : "English";
+}
+
+function toggleMenu() {
+    const menu = document.getElementById("mainMenu");
+    const overlay = document.getElementById("menuOverlay");
+
+    menu.classList.toggle("active");
+    overlay.classList.toggle("active");
+}
+
+</script>
+</body>
+</html>

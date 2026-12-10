@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>JOJANA FOUNDATION | Transforming Lives</title>
+<meta name="description" content="Discover JOJANA FOUNDATION, an initiative being established in Uganda to support vulnerable children.">
+
+<style>
+:root {
+  --blue: #123d52;
+  --dark: #092c3d;
+  --yellow: #f4bd45;
+  --green: #39845e;
+  --light: #f5f8f6;
+  --text: #34434b;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text);
+  line-height: 1.7;
+}
+
+header {
+  background: var(--blue);
+  color: white;
+  padding: 18px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.brand h1 {
+  font-size: 23px;
+  letter-spacing: 1px;
+}
+
+.brand p {
+  color: var(--yellow);
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+
+.header-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.language, .menu-toggle {
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.language {
+  background: var(--yellow);
+  color: var(--dark);
+}
+
+.menu-toggle {
+  background: white;
+  color: var(--blue);
+  font-size: 22px;
+}
+
+.main-menu {
+  position: fixed;
+  top: 0;
+  right: -350px;
+  width: 320px;
+  max-width: 85%;
+  height: 100vh;
+  background: var(--dark);
+  padding: 28px;
+  z-index: 1001;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: right .35s ease;
+  overflow-y: auto;
+}
+
+.main-menu.active {
+  right: 0;
+}
+
+.menu-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: white;
+  margin-bottom: 20px;
+}
+
+.menu-close {
+  color: white;
+  background: none;
+  border: none;
+  font-size: 30px;
+  cursor: pointer;
+}
+
+.main-menu a {
+  color: white;
+  text-decoration: none;
+  padding: 12px;
+  border-radius: 7px;
+}
+
+.main-menu a:hover {
+  background: var(--green);
+}
+
+.menu-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.55);
+  z-index: 1000;
+  visibility: hidden;
+  opacity: 0;
+  transition: .3s;
+}
+
+.menu-overlay.active {
+  visibility: visible;
+  opacity: 1;
+}
+
+.hero {
+  min-height: 540px;
+  background:
+    linear-gradient(90deg, rgba(5,35,49,.88), rgba(5,35,49,.30)),
+    url("images/homepage.jpg") center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  padding: 70px 9%;
+  color: white;
+}
+
+.hero-content {
+  max-width: 650px;
+}
+
+.hero h2 {
+  font-size: clamp(36px, 5vw, 58px);
+  line-height: 1.15;
+  margin-bottom: 20px;
+}
+
+.hero p {
+  font-size: 18px;
+  margin-bottom: 25px;
+}
+
+.btn {
+  display: inline-block;
+  background: var(--yellow);
+  color: var(--dark);
+  padding: 12px 23px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: bold;
+  margin: 6px 5px 6px 0;
+}
+
+.btn-outline {
+  background: transparent;
+  color: white;
+  border: 2px solid white;
+}
+
+section {
+  padding: 70px 8%;
+}
+
+.soft {
+  background: var(--light);
+}
+
+.section-heading {
+  text-align: center;
+  max-width: 750px;
+  margin: 0 auto 35px;
+}
+
+.section-heading h2 {
+  color: var(--blue);
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.about-grid img {
+  width: 100%;
+  height: 350px;
+  object-fit: cover;
+  border-radius: 14px;
+}
+
+.about-text h2 {
+  color: var(--blue);
+  font-size: 30px;
+  margin-bottom: 15px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+}
+
+.card {
+  background: white;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px rgba(0,0,0,.08);
+  transition: .3s;
+}
+
+.card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 12px 28px rgba(0,0,0,.14);
+}
+
+.card img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  display: block;
+}
+
+.card-content {
+  padding: 20px;
+}
+
+.card h3 {
+  color: var(--blue);
+  margin-bottom: 8px;
+}
+
+.card-link {
+  display: inline-block;
+  margin-top: 12px;
+  color: var(--green);
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.support {
+  background: var(--blue);
+  color: white;
+  text-align: center;
+}
+
+.support h2 {
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.support p {
+  max-width: 700px;
+  margin: 0 auto 20px;
+}
+
+footer {
+  background: var(--dark);
+  color: white;
+  text-align: center;
+  padding: 35px 7%;
+}
+
+footer a {
+  color: white;
+  text-decoration: none;
+}
+
+footer .motto {
+  color: var(--yellow);
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+}
+
+footer p {
+  margin: 7px;
+}
+
+@media(max-width: 800px) {
+  header {
+    padding: 16px 5%;
+  }
+
+  .brand h1 {
+    font-size: 18px;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  section {
+    padding: 50px 6%;
+  }
+
+  .hero {
+    min-height: 470px;
+    padding: 55px 7%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    <h1>JOJANA FOUNDATION</h1>
+    <p>TRANSFORMING LIVES</p>
+  </div>
+
+  <div class="header-actions">
+    <button class="language" onclick="toggleLanguage()">DE</button>
+    <button class="menu-toggle" onclick="toggleMenu()" aria-label="Open menu">☰</button>
+  </div>
+</header>
+
+<div class="menu-overlay" id="menuOverlay" onclick="toggleMenu()"></div>
+
+<nav class="main-menu" id="mainMenu">
+  <div class="menu-heading">
+    <h2 data-en="Explore JOJANA" data-de="JOJANA entdecken">Explore JOJANA</h2>
+    <button class="menu-close" onclick="toggleMenu()">×</button>
+  </div>
+
+  <a href="index.html" data-en="Home" data-de="Startseite">Home</a>
+  <a href="about.html" data-en="About Us" data-de="Über uns">About Us</a>
+  <a href="mission.html" data-en="Mission & Vision" data-de="Mission & Vision">Mission & Vision</a>
+  <a href="children.html" data-en="Who We Help" data-de="Wen wir unterstützen">Who We Help</a>
+  <a href="programmes.html" data-en="Our Programmes" data-de="Unsere Programme">Our Programmes</a>
+  <a href="activities.html" data-en="Activities" data-de="Aktivitäten">Activities</a>
+  <a href="donate.html" data-en="Donate" data-de="Spenden">Donate</a>
+  <a href="sponsor.html" data-en="Sponsor a Child" data-de="Kinderpatenschaft">Sponsor a Child</a>
+  <a href="involved.html" data-en="Get Involved" data-de="Mitmachen">Get Involved</a>
+  <a href="contact.html" data-en="Contact Us" data-de="Kontakt">Contact Us</a>
+</nav>
+
+<main>
+
+  <!-- WELCOME SECTION -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h2 data-en="Every Child Deserves a Brighter Future"
+          data-de="Jedes Kind verdient eine bessere Zukunft">
+        Every Child Deserves a Brighter Future
+      </h2>
+
+      <p data-en="Building hope, nurturing potential and creating opportunities for vulnerable children in Uganda."
+         data-de="Wir schaffen Hoffnung, fördern Potenziale und eröffnen gefährdeten Kindern in Uganda neue Möglichkeiten.">
+        Building hope, nurturing potential and creating opportunities for vulnerable children in Uganda.
+      </p>
+
+      <a href="about.html" class="btn"
+         data-en="Discover Our Story" data-de="Unsere Geschichte entdecken">
+        Discover Our Story
+      </a>
+
+      <a href="involved.html" class="btn btn-outline"
+         data-en="Get Involved" data-de="Mitmachen">
+        Get Involved
+      </a>
+    </div>
+  </section>
+
+  <!-- ABOUT INTRODUCTION -->
+  <section id="about">
+    <div class="about-grid">
+      <img src="images/about-us.jpg" alt="Children together">
+
+      <div class="about-text">
+        <h2 data-en="Welcome to JOJANA FOUNDATION"
+            data-de="Willkommen bei JOJANA FOUNDATION">
+          Welcome to JOJANA FOUNDATION
+        </h2>
+
+        <p data-en="Discover who we are, why we are being established and the difference we hope to make in the lives of vulnerable children."
+           data-de="Entdecken Sie, wer wir sind, warum wir gegründet werden und welchen Unterschied wir im Leben gefährdeter Kinder bewirken möchten.">
+          Discover who we are, why we are being established and the difference we hope to make in the lives of vulnerable children.
+        </p>
+
+        <a href="about.html" class="btn"
+           data-en="Discover Our Story" data-de="Unsere Geschichte entdecken">
+          Discover Our Story →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MISSION AND VISION -->
+  <section class="soft">
+    <div class="section-heading">
+      <h2 data-en="Our Mission and Vision" data-de="Unsere Mission und Vision">
+        Our Mission and Vision
+      </h2>
+
+      <p data-en="Discover the purpose, values and future we hope to build."
+         data-de="Entdecken Sie unseren Zweck, unsere Werte und die Zukunft, die wir gestalten möchten.">
+        Discover the purpose, values and future we hope to build.
+      </p>
+    </div>
+
+       <div class="cards">
+      <article class="card">
+        <img src="images/children-helping.jpg" alt="Children helping one another">
+        <div class="card-content">
+          <h3 data-en="Our Vision" data-de="Unsere Vision">Our Vision</h3>
+          <p data-en="A brighter future where every child has the opportunity to thrive."
+             data-de="Eine bessere Zukunft, in der jedes Kind die Möglichkeit hat, sich zu entfalten.">
+            A brighter future where every child has the opportunity to thrive.
+          </p>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="images/education.jpg" alt="Education and learning">
+        <div class="card-content">
+          <h3 data-en="Our Mission" data-de="Unsere Mission">Our Mission</h3>
+          <p data-en="Supporting vulnerable children through care, education and opportunity."
+             data-de="Wir unterstützen gefährdete Kinder durch Fürsorge, Bildung und Chancen.">
+            Supporting vulnerable children through care, education and opportunity.
+          </p>
+        </div>
+      </article>
+    </div>
+
+    <div style="text-align:center; margin-top:25px;">
+      <a href="mission.html" class="btn"
+         data-en="Explore Our Mission & Vision"
+         data-de="Unsere Mission & Vision entdecken">
+        Explore Our Mission & Vision
+      </a>
+    </div>  </section>
+
+  <!-- CHILDREN -->
+  <section>
+    <div class="section-heading">
+      <h2 data-en="Who We Hope to Support" data-de="Wen wir unterstützen möchten">
+        Who We Hope to Support
+      </h2>
+
+      <p data-en="Learn about the children and communities at the heart of our vision."
+         data-de="Erfahren Sie mehr über die Kinder und Gemeinden, die im Mittelpunkt unserer Vision stehen.">
+        Learn about the children and communities at the heart of our vision.
+      </p>
+    </div>
+
+        <div class="cards">
+      <article class="card">
+        <img src="images/challenges.jpg" alt="Children facing challenges">
+        <div class="card-content">
+          <h3 data-en="Children in Need" data-de="Kinder in Not">Children in Need</h3>
+          <p data-en="Understanding the challenges faced by vulnerable children."
+             data-de="Wir verstehen die Herausforderungen, denen gefährdete Kinder gegenüberstehen.">
+            Understanding the challenges faced by vulnerable children.
+          </p>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="images/community-support.jpg" alt="Community support">
+        <div class="card-content">
+          <h3 data-en="Families and Communities" data-de="Familien und Gemeinden">Families and Communities</h3>
+          <p data-en="The importance of family and community in every child's development."
+             data-de="Die Bedeutung von Familie und Gemeinschaft für die Entwicklung jedes Kindes.">
+            The importance of family and community in every child's development.
+          </p>
+        </div>
+      </article>
+    </div>
+
+    <div style="text-align:center; margin-top:25px;">
+      <a href="children.html" class="btn"
+         data-en="Discover Who We Support"
+         data-de="Wen wir unterstützen">
+        Discover Who We Support
+      </a>
+    </div>  </section>
+
+  <!-- PROGRAMMES -->
+  <section class="soft">
+    <div class="section-heading">
+      <h2 data-en="Our Planned Programmes" data-de="Unsere geplanten Programme">
+        Our Planned Programmes
+      </h2>
+
+      <p data-en="Explore the areas in which we hope to make a positive difference."
+         data-de="Entdecken Sie die Bereiche, in denen wir einen positiven Unterschied bewirken möchten.">
+        Explore the areas in which we hope to make a positive difference.
+      </p>
+    </div>
+
+    <div class="cards">
+      <article class="card">
+        <img src="images/education.jpg" alt="Education">
+        <div class="card-content">
+          <h3 data-en="Education" data-de="Bildung">Education</h3>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="images/healthcare.jpg" alt="Healthcare">
+        <div class="card-content">
+          <h3 data-en="Healthcare and Nutrition" data-de="Gesundheit und Ernährung">Healthcare and Nutrition</h3>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="images/care-protection.jpg" alt="Care and protection">
+        <div class="card-content">
+          <h3 data-en="Care and Protection" data-de="Fürsorge und Schutz">Care and Protection</h3>
+        </div>
+      </article>
+    </div>
+
+    <div style="text-align:center; margin-top:25px;">
+      <a href="programmes.html" class="btn"
+         data-en="Explore Our Programmes" data-de="Unsere Programme entdecken">
+        Explore Our Programmes →
+      </a>
+    </div>
+  </section>
+
+  <!-- ACTIVITIES -->
+  <section>
+    <div class="section-heading">
+      <h2 data-en="Activities and Cultural Heritage"
+          data-de="Aktivitäten und kulturelles Erbe">
+        Activities and Cultural Heritage
+      </h2>
+
+      <p data-en="Discover our ideas for creativity, learning, culture and togetherness."
+         data-de="Entdecken Sie unsere Ideen für Kreativität, Lernen, Kultur und Gemeinschaft.">
+        Discover our ideas for creativity, learning, culture and togetherness.
+      </p>
+    </div>
+
+    <div class="cards">
+      <article class="card">
+        <img src="images/cultural-activities.jpg" alt="Cultural activities">
+        <div class="card-content">
+          <h3 data-en="Cultural Dancing" data-de="Traditioneller Tanz">Cultural Dancing</h3>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="images/music-drama.jpg" alt="Music and drama">
+        <div class="card-content">
+          <h3 data-en="Music and Drama" data-de="Musik und Theater">Music and Drama</h3>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="images/children-playing.jpg" alt="Children playing">
+        <div class="card-content">
+          <h3 data-en="Games and Togetherness" data-de="Spiele und Gemeinschaft">Games and Togetherness</h3>
+        </div>
+      </article>
+    </div>
+
+    <div style="text-align:center; margin-top:25px;">
+      <a href="activities.html" class="btn"
+         data-en="Explore All Activities" data-de="Alle Aktivitäten entdecken">
+        Explore All Activities →
+      </a>
+    </div>
+  </section>
+  <!-- DONATION AND SPONSORSHIP -->
+  <section class="soft">
+    <div class="section-heading">
+      <h2 data-en="Ways to Make a Difference"
+          data-de="Möglichkeiten, etwas zu bewirken">
+        Ways to Make a Difference
+      </h2>
+      <p data-en="Discover how you can support the vision of JOJANA FOUNDATION."
+         data-de="Entdecken Sie, wie Sie die Vision der JOJANA FOUNDATION unterstützen können.">
+        Discover how you can support the vision of JOJANA FOUNDATION.
+      </p>
+    </div>
+
+    <div class="cards">
+      <article class="card">
+        <div class="card-content">
+          <h3 data-en="Make a Donation" data-de="Spenden">
+            Make a Donation
+          </h3>
+          <p data-en="Learn about future opportunities to support our work."
+             data-de="Erfahren Sie mehr über zukünftige Möglichkeiten, unsere Arbeit zu unterstützen.">
+            Learn about future opportunities to support our work.
+          </p>
+          <a href="donate.html" class="btn"
+             data-en="Learn More →" data-de="Mehr erfahren →">
+            Learn More →
+          </a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-content">
+          <h3 data-en="Sponsor a Child" data-de="Ein Kind unterstützen">
+            Sponsor a Child
+          </h3>
+          <p data-en="Discover how child sponsorship is envisioned."
+             data-de="Erfahren Sie, wie eine Kinderpatenschaft geplant ist.">
+            Discover how child sponsorship is envisioned.
+          </p>
+          <a href="sponsor.html" class="btn"
+             data-en="Learn More →" data-de="Mehr erfahren →">
+            Learn More →
+          </a>
+        </div>
+      </article>
+    </div>
+  </section>
+  <!-- GET INVOLVED -->
+  <section class="support">
+    <h2 data-en="Be Part of Transforming Lives"
+        data-de="Werden Sie Teil der Veränderung">
+      Be Part of Transforming Lives
+    </h2>
+
+    <p data-en="We welcome conversations with individuals, organisations, volunteers and potential partners who share our commitment."
+       data-de="Wir freuen uns auf Gespräche mit Einzelpersonen, Organisationen, Freiwilligen und möglichen Partnern, die unser Engagement teilen.">
+      We welcome conversations with individuals, organisations, volunteers and potential partners who share our commitment.
+    </p>
+
+    <a href="involved.html" class="btn"
+       data-en="Get Involved" data-de="Mitmachen">
+      Get Involved
+    </a>
+  </section>
+
+</main>
+
+<footer>
+  <h2>JOJANA FOUNDATION</h2>
+  <p class="motto">TRANSFORMING LIVES</p>
+
+  <p><a href="mailto:jojanafoundation@gmail.com">jojanafoundation@gmail.com</a></p>
+  <p><a href="tel:+4915214965490">+49 1521 4965490</a></p>
+
+  <p>
+    <a href="contact.html" data-en="Contact Us" data-de="Kontakt">Contact Us</a>
+  </p>
+
+  <p>&copy; 2026 JOJANA FOUNDATION.</p>
+
+  <p data-en="An initiative being established in Uganda."
+     data-de="Eine Initiative, die sich derzeit in Uganda im Aufbau befindet.">
+    An initiative being established in Uganda.
+  </p>
+</footer>
+
+<script>
+let currentLanguage = "en";
+
+function toggleLanguage() {
+  currentLanguage = currentLanguage === "en" ? "de" : "en";
+
+  document.documentElement.lang = currentLanguage;
+
+  document.querySelectorAll("[data-en]").forEach(element => {
+    element.textContent = element.getAttribute("data-" + currentLanguage);
+  });
+
+  document.querySelector(".language").textContent =
+    currentLanguage === "en" ? "DE" : "EN";
+}
+
+function toggleMenu() {
+  document.getElementById("mainMenu").classList.toggle("active");
+  document.getElementById("menuOverlay").classList.toggle("active");
+}
+
+document.querySelectorAll(".main-menu a").forEach(link => {
+  link.addEventListener("click", () => {
+    document.getElementById("mainMenu").classList.remove("active");
+    document.getElementById("menuOverlay").classList.remove("active");
+  });
+});
+</script>
+
+</body>
+</html>

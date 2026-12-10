@@ -1,0 +1,541 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Get Involved | JOJANA FOUNDATION</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: #263238;
+    line-height: 1.7;
+    background: white;
+}
+
+header {
+    background: #12345a;
+    color: white;
+    padding: 18px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-family: 'Poppins', sans-serif;
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.header-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+header button {
+    border: none;
+    cursor: pointer;
+    padding: 9px 14px;
+    border-radius: 6px;
+    font-weight: 700;
+}
+
+#languageButton {
+    background: #f8c642;
+    color: #12345a;
+}
+
+.menu-toggle {
+    background: transparent;
+    color: white;
+    font-size: 27px;
+}
+
+.menu-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 1100;
+    display: none;
+}
+
+.menu-overlay.active {
+    display: block;
+}
+
+.main-menu {
+    position: fixed;
+    top: 0;
+    right: -340px;
+    width: 320px;
+    max-width: 85%;
+    height: 100%;
+    background: white;
+    z-index: 1200;
+    padding: 25px;
+    transition: right 0.3s ease;
+    overflow-y: auto;
+}
+
+.main-menu.active {
+    right: 0;
+}
+
+.menu-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.menu-heading h2 {
+    color: #12345a;
+    font-family: 'Poppins', sans-serif;
+    font-size: 19px;
+}
+
+.menu-close {
+    background: none;
+    border: none;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.main-menu a {
+    display: block;
+    padding: 13px 5px;
+    color: #263238;
+    text-decoration: none;
+    border-bottom: 1px solid #eeeeee;
+    font-weight: 600;
+}
+
+.main-menu a:hover {
+    color: #e99b19;
+}
+
+.hero {
+    min-height: 440px;
+    background:
+        linear-gradient(rgba(8,35,62,0.65), rgba(8,35,62,0.65)),
+        url('images/get-involved.jpg') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    padding: 70px 8%;
+}
+
+.hero-content {
+    max-width: 800px;
+}
+
+.hero h1 {
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(34px, 5vw, 55px);
+    line-height: 1.2;
+    margin-bottom: 18px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+.hero a {
+    display: inline-block;
+    background: #f8c642;
+    color: #12345a;
+    padding: 13px 25px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.intro {
+    max-width: 900px;
+    margin: auto;
+    padding: 65px 7% 30px;
+    text-align: center;
+}
+
+.intro h2 {
+    font-family: 'Poppins', sans-serif;
+    color: #12345a;
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.intro p {
+    color: #59666f;
+}
+
+.opportunities {
+    padding: 35px 7% 70px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 28px;
+}
+
+.opportunity-card {
+    background: white;
+    border-radius: 13px;
+    overflow: hidden;
+    box-shadow: 0 5px 22px rgba(0,0,0,0.09);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.opportunity-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.14);
+}
+
+.opportunity-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.opportunity-card:hover img {
+    transform: scale(1.04);
+}
+
+.card-content {
+    padding: 23px;
+}
+
+.card-content h3 {
+    font-family: 'Poppins', sans-serif;
+    color: #12345a;
+    margin-bottom: 10px;
+    font-size: 20px;
+}
+
+.card-content p {
+    color: #59666f;
+}
+
+.message {
+    background: #f1f6fa;
+    padding: 60px 8%;
+    text-align: center;
+}
+
+.message h2 {
+    color: #12345a;
+    font-family: 'Poppins', sans-serif;
+    font-size: 29px;
+    margin-bottom: 15px;
+}
+
+.message p {
+    max-width: 850px;
+    margin: auto;
+    color: #59666f;
+}
+
+.notice {
+    margin: 60px 7%;
+    padding: 30px;
+    border-left: 5px solid #f8c642;
+    background: #fff8e7;
+    border-radius: 8px;
+}
+
+.notice h2 {
+    color: #12345a;
+    font-family: 'Poppins', sans-serif;
+    margin-bottom: 10px;
+}
+
+.notice p {
+    color: #59666f;
+}
+
+.contact-section {
+    text-align: center;
+    padding: 55px 7% 75px;
+}
+
+.contact-section h2 {
+    color: #12345a;
+    font-family: 'Poppins', sans-serif;
+    font-size: 29px;
+    margin-bottom: 15px;
+}
+
+.contact-section p {
+    max-width: 750px;
+    margin: 0 auto 22px;
+    color: #59666f;
+}
+
+.contact-section a {
+    display: inline-block;
+    padding: 13px 25px;
+    background: #12345a;
+    color: white;
+    text-decoration: none;
+    border-radius: 7px;
+    font-weight: 700;
+}
+
+footer {
+    background: #12345a;
+    color: white;
+    text-align: center;
+    padding: 28px 7%;
+}
+
+footer p {
+    margin: 5px 0;
+}
+
+@media (max-width: 600px) {
+    .logo {
+        font-size: 17px;
+    }
+
+    .hero {
+        min-height: 370px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    .intro h2 {
+        font-size: 25px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">JOJANA FOUNDATION</div>
+    <div class="header-actions">
+        <button id="languageButton" onclick="toggleLanguage()">Deutsch</button>
+        <button class="menu-toggle" onclick="toggleMenu()" aria-label="Open menu">☰</button>
+    </div>
+</header>
+
+<div class="menu-overlay" id="menuOverlay" onclick="toggleMenu()"></div>
+
+<nav class="main-menu" id="mainMenu">
+    <div class="menu-heading">
+        <h2 data-en="Explore JOJANA" data-de="JOJANA entdecken">Explore JOJANA</h2>
+        <button class="menu-close" onclick="toggleMenu()">×</button>
+    </div>
+
+    <a href="index.html" data-en="Home" data-de="Startseite">Home</a>
+    <a href="about.html" data-en="About Us" data-de="Über uns">About Us</a>
+    <a href="mission.html" data-en="Mission & Vision" data-de="Mission & Vision">Mission & Vision</a>
+    <a href="children.html" data-en="Who We Help" data-de="Wen wir unterstützen">Who We Help</a>
+    <a href="programmes.html" data-en="Our Programmes" data-de="Unsere Programme">Our Programmes</a>
+    <a href="activities.html" data-en="Activities" data-de="Aktivitäten">Activities</a>
+    <a href="donate.html" data-en="Donate" data-de="Spenden">Donate</a>
+    <a href="sponsor.html" data-en="Sponsor a Child" data-de="Kinderpatenschaft">Sponsor a Child</a>
+    <a href="involved.html" data-en="Get Involved" data-de="Mitmachen">Get Involved</a>
+    <a href="contact.html" data-en="Contact Us" data-de="Kontakt">Contact Us</a>
+</nav>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1 data-en="Together, We Can Make a Difference"
+            data-de="Gemeinsam können wir etwas bewegen">
+            Together, We Can Make a Difference
+        </h1>
+
+        <p data-en="Be part of a vision that seeks to create brighter opportunities and a safer, more hopeful future for vulnerable children."
+           data-de="Werden Sie Teil einer Vision, die bessere Chancen und eine sicherere, hoffnungsvollere Zukunft für benachteiligte Kinder schaffen möchte.">
+            Be part of a vision that seeks to create brighter opportunities and a safer, more hopeful future for vulnerable children.
+        </p>
+
+        <a href="#opportunities" data-en="Discover How to Help" data-de="Entdecken Sie, wie Sie helfen können">Discover How to Help</a>
+    </div>
+</section>
+
+<section class="intro">
+    <h2 data-en="Your Contribution Matters"
+        data-de="Ihr Beitrag zählt">
+        Your Contribution Matters
+    </h2>
+
+    <p data-en="Building a foundation for children requires compassion, commitment and people who believe every child deserves dignity and opportunity. We welcome interest from individuals, organisations and communities who share this vision."
+       data-de="Der Aufbau einer Stiftung für Kinder erfordert Mitgefühl, Engagement und Menschen, die daran glauben, dass jedes Kind Würde und Chancen verdient. Wir freuen uns über das Interesse von Einzelpersonen, Organisationen und Gemeinschaften, die diese Vision teilen.">
+       Building a foundation for children requires compassion, commitment and people who believe every child deserves dignity and opportunity. We welcome interest from individuals, organisations and communities who share this vision.
+    </p>
+</section>
+
+<section class="opportunities" id="opportunities">
+
+    <div class="opportunity-card">
+        <img src="images/get-involved.jpg" alt="Volunteering">
+        <div class="card-content">
+            <h3 data-en="Volunteer With Us" data-de="Engagieren Sie sich ehrenamtlich">Volunteer With Us</h3>
+            <p data-en="We hope to welcome responsible and committed volunteers who can contribute time, knowledge and skills to appropriate future activities. Volunteer roles will be introduced when the foundation is ready and safeguarding arrangements are in place."
+               data-de="Wir hoffen, verantwortungsbewusste und engagierte Freiwillige begrüßen zu können, die Zeit, Wissen und Fähigkeiten zu geeigneten zukünftigen Aktivitäten beitragen. Freiwilligenstellen werden angeboten, sobald die Stiftung bereit ist und Schutzmaßnahmen eingerichtet sind.">
+               We hope to welcome responsible and committed volunteers who can contribute time, knowledge and skills to appropriate future activities. Volunteer roles will be introduced when the foundation is ready and safeguarding arrangements are in place.
+            </p>
+        </div>
+    </div>
+
+    <div class="opportunity-card">
+        <img src="images/sponsorship.jpg" alt="Fundraising and sponsorship">
+        <div class="card-content">
+            <h3 data-en="Fundraising and Sponsorship" data-de="Spendenaktionen und Patenschaften">Fundraising and Sponsorship</h3>
+            <p data-en="Individuals and groups may express interest in future fundraising, individual child sponsorship and general sponsorship opportunities. Official arrangements will be announced when they are ready."
+               data-de="Einzelpersonen und Gruppen können ihr Interesse an zukünftigen Spendenaktionen, individuellen Kinderpatenschaften und allgemeinen Patenschaftsmöglichkeiten bekunden. Offizielle Regelungen werden bekannt gegeben, sobald sie bereit sind.">
+               Individuals and groups may express interest in future fundraising, individual child sponsorship and general sponsorship opportunities. Official arrangements will be announced when they are ready.
+            </p>
+        </div>
+    </div>
+
+    <div class="opportunity-card">
+        <img src="images/community-support.jpg" alt="Community partnerships">
+        <div class="card-content">
+            <h3 data-en="Partnerships" data-de="Partnerschaften">Partnerships</h3>
+            <p data-en="We welcome conversations with schools, community groups, businesses, charities and organisations interested in exploring responsible partnerships that support children's wellbeing."
+               data-de="Wir freuen uns auf Gespräche mit Schulen, Gemeinschaftsgruppen, Unternehmen, Wohltätigkeitsorganisationen und anderen Einrichtungen, die verantwortungsvolle Partnerschaften zum Wohlergehen von Kindern erkunden möchten.">
+               We welcome conversations with schools, community groups, businesses, charities and organisations interested in exploring responsible partnerships that support children's wellbeing.
+            </p>
+        </div>
+    </div>
+
+    <div class="opportunity-card">
+        <img src="images/education-support.jpg" alt="Education and professional support">
+        <div class="card-content">
+            <h3 data-en="Share Your Skills" data-de="Teilen Sie Ihre Fähigkeiten">Share Your Skills</h3>
+            <p data-en="Teachers, healthcare professionals, social workers, artists, technology specialists and other professionals may be able to contribute expertise through suitable future opportunities."
+               data-de="Lehrkräfte, medizinisches Fachpersonal, Sozialarbeiter, Künstler, Technologiespezialisten und andere Fachleute können ihr Wissen möglicherweise durch geeignete zukünftige Möglichkeiten einbringen.">
+               Teachers, healthcare professionals, social workers, artists, technology specialists and other professionals may be able to contribute expertise through suitable future opportunities.
+            </p>
+        </div>
+    </div>
+
+    <div class="opportunity-card">
+        <img src="images/children-reading.jpg" alt="Educational support">
+        <div class="card-content">
+            <h3 data-en="Educational Support" data-de="Bildungsförderung">Educational Support</h3>
+            <p data-en="We hope to explore partnerships and contributions that improve access to books, learning materials, educational opportunities and children's personal development."
+               data-de="Wir möchten Partnerschaften und Beiträge fördern, die den Zugang zu Büchern, Lernmaterialien, Bildungsangeboten und der persönlichen Entwicklung von Kindern verbessern.">
+               We hope to explore partnerships and contributions that improve access to books, learning materials, educational opportunities and children's personal development.
+            </p>
+        </div>
+    </div>
+
+    <div class="opportunity-card">
+        <img src="images/unity-and-togetherness.jpg" alt="Community initiatives">
+        <div class="card-content">
+            <h3 data-en="Community Initiatives" data-de="Gemeinschaftsinitiativen">Community Initiatives</h3>
+            <p data-en="We believe lasting change can involve families and communities. We hope to explore initiatives that encourage child wellbeing, awareness, inclusion and community participation."
+               data-de="Wir glauben, dass nachhaltige Veränderungen Familien und Gemeinschaften einbeziehen können. Wir möchten Initiativen fördern, die das Wohlergehen von Kindern, Bewusstsein, Inklusion und Beteiligung stärken.">
+               We believe lasting change can involve families and communities. We hope to explore initiatives that encourage child wellbeing, awareness, inclusion and community participation.
+            </p>
+        </div>
+    </div>
+
+</section>
+
+<section class="message">
+    <h2 data-en="A Shared Vision for Children"
+        data-de="Eine gemeinsame Vision für Kinder">
+        A Shared Vision for Children
+    </h2>
+
+    <p data-en="Whether you are in Uganda, Germany or elsewhere in the world, your knowledge, experience, time or future partnership could help strengthen this initiative. We believe meaningful progress begins with people working together with honesty, respect and a shared commitment."
+       data-de="Ob Sie sich in Uganda, Deutschland oder anderswo auf der Welt befinden: Ihr Wissen, Ihre Erfahrung, Ihre Zeit oder eine zukünftige Partnerschaft könnten diese Initiative stärken. Wir glauben, dass bedeutender Fortschritt mit Menschen beginnt, die ehrlich, respektvoll und mit gemeinsamem Engagement zusammenarbeiten.">
+       Whether you are in Uganda, Germany or elsewhere in the world, your knowledge, experience, time or future partnership could help strengthen this initiative. We believe meaningful progress begins with people working together with honesty, respect and a shared commitment.
+    </p>
+</section>
+
+<section class="notice">
+    <h2 data-en="Please Note" data-de="Bitte beachten">Please Note</h2>
+
+    <p data-en="JOJANA FOUNDATION is currently being established. The opportunities described on this page are planned areas of future involvement, not currently operating programmes or open recruitment. We are not accepting donations or payments through this website. Any future volunteer or partner arrangements will be subject to appropriate checks, safeguarding policies and clear agreements."
+       data-de="Die JOJANA FOUNDATION befindet sich derzeit im Aufbau. Die auf dieser Seite beschriebenen Möglichkeiten sind geplante Bereiche für zukünftiges Engagement und keine derzeit laufenden Programme oder offenen Stellenangebote. Wir nehmen über diese Website keine Spenden oder Zahlungen entgegen. Zukünftige Vereinbarungen mit Freiwilligen oder Partnern unterliegen angemessenen Prüfungen, Kinderschutzrichtlinien und klaren Vereinbarungen.">
+       JOJANA FOUNDATION is currently being established. The opportunities described on this page are planned areas of future involvement, not currently operating programmes or open recruitment. We are not accepting donations or payments through this website. Any future volunteer or partner arrangements will be subject to appropriate checks, safeguarding policies and clear agreements.
+    </p>
+</section>
+
+<section class="contact-section">
+    <h2 data-en="Would You Like to Connect?"
+        data-de="Möchten Sie Kontakt aufnehmen?">
+        Would You Like to Connect?
+    </h2>
+
+    <p data-en="If you share our vision and would like to discuss future opportunities, please visit our Contact page."
+       data-de="Wenn Sie unsere Vision teilen und über zukünftige Möglichkeiten sprechen möchten, besuchen Sie bitte unsere Kontaktseite.">
+       If you share our vision and would like to discuss future opportunities, please visit our Contact page.
+    </p>
+
+    <a href="contact.html"
+       data-en="Contact JOJANA FOUNDATION"
+       data-de="JOJANA FOUNDATION kontaktieren">
+       Contact JOJANA FOUNDATION
+    </a>
+</section>
+
+<footer>
+    <p><strong>JOJANA FOUNDATION</strong></p>
+    <p data-en="Transforming Lives" data-de="Leben verändern">Transforming Lives</p>
+    <p data-en="An initiative currently being established in Uganda."
+       data-de="Eine Initiative, die derzeit in Uganda aufgebaut wird.">
+       An initiative currently being established in Uganda.
+    </p>
+    <p>© 2026 JOJANA FOUNDATION. <span data-en="All rights reserved." data-de="Alle Rechte vorbehalten.">All rights reserved.</span></p>
+</footer>
+
+<script>
+let currentLanguage = "en";
+
+function toggleMenu() {
+    document.getElementById("mainMenu").classList.toggle("active");
+    document.getElementById("menuOverlay").classList.toggle("active");
+}
+
+function toggleLanguage() {
+    currentLanguage = currentLanguage === "en" ? "de" : "en";
+
+    document.querySelectorAll("[data-en][data-de]").forEach(element => {
+        element.textContent = element.getAttribute("data-" + currentLanguage);
+    });
+
+    document.getElementById("languageButton").textContent =
+        currentLanguage === "en" ? "Deutsch" : "English";
+
+    document.documentElement.lang = currentLanguage;
+}
+</script>
+
+</body>
+</html>

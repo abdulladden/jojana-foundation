@@ -1,0 +1,469 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Our Programmes | JOJANA FOUNDATION</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: #24344a;
+    line-height: 1.7;
+    background: #f7f9fc;
+}
+
+header {
+    background: white;
+    padding: 18px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 12px rgba(0,0,0,.08);
+    position: sticky;
+    top: 0;
+    z-index: 1002;
+}
+
+.logo {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    color: #102b50;
+    font-size: 21px;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+#languageButton {
+    background: #16834a;
+    color: white;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.menu-toggle {
+    background: #ffc83d;
+    color: #102b50;
+    border: none;
+    border-radius: 10px;
+    padding: 8px 15px;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.main-menu {
+    position: fixed;
+    top: 0;
+    right: -350px;
+    width: 320px;
+    max-width: 85%;
+    height: 100vh;
+    background: #102b50;
+    padding: 30px;
+    z-index: 1003;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: right .4s ease;
+    overflow-y: auto;
+}
+
+.main-menu.active {
+    right: 0;
+}
+
+.menu-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+    margin-bottom: 20px;
+}
+
+.menu-close {
+    background: transparent;
+    color: white;
+    border: none;
+    font-size: 32px;
+    cursor: pointer;
+}
+
+.main-menu a {
+    color: white;
+    text-decoration: none;
+    padding: 14px;
+    border-radius: 8px;
+}
+
+.main-menu a:hover {
+    background: #16834a;
+}
+
+.menu-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.55);
+    z-index: 1001;
+    opacity: 0;
+    visibility: hidden;
+    transition: .3s ease;
+}
+
+.menu-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.hero {
+    background: linear-gradient(rgba(16,43,80,.75), rgba(16,43,80,.75)),
+    url('images/education.jpg') center/cover;
+    min-height: 360px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 20px;
+    color: white;
+}
+
+.hero h1 {
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(32px, 5vw, 48px);
+}
+
+.hero p {
+    margin-top: 12px;
+    font-size: 18px;
+}
+
+.container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 65px 25px;
+}
+
+.intro {
+    text-align: center;
+    max-width: 850px;
+    margin: 0 auto 50px;
+}
+
+.section-title {
+    font-family: 'Poppins', sans-serif;
+    color: #102b50;
+    font-size: 30px;
+    margin-bottom: 18px;
+}
+
+.programme-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+    align-items: center;
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    box-shadow: 0 5px 20px rgba(0,0,0,.06);
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.programme-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,.10);
+}
+
+.programme-card img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 12px;
+    transition: transform .4s ease;
+}
+
+.programme-card img:hover {
+    transform: scale(1.02);
+}
+
+.programme-card h3 {
+    color: #102b50;
+    font-family: 'Poppins', sans-serif;
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.programme-card:nth-child(even) .photo {
+    order: 2;
+}
+
+.notice {
+    background: #fff5d9;
+    border-left: 5px solid #e6ad19;
+    padding: 25px;
+    border-radius: 10px;
+    margin-top: 40px;
+}
+
+.notice h3 {
+    color: #102b50;
+    margin-bottom: 10px;
+}
+
+footer {
+    background: #102b50;
+    color: white;
+    text-align: center;
+    padding: 30px 20px;
+}
+
+@media(max-width: 750px) {
+    .programme-card {
+        grid-template-columns: 1fr;
+    }
+
+    .programme-card:nth-child(even) .photo {
+        order: 0;
+    }
+
+    .logo {
+        font-size: 17px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">JOJANA FOUNDATION</div>
+
+    <div class="header-actions">
+        <button id="languageButton" onclick="toggleLanguage()">Deutsch</button>
+        <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+    </div>
+</header>
+
+<div class="menu-overlay" id="menuOverlay" onclick="toggleMenu()"></div>
+
+<nav class="main-menu" id="mainMenu">
+    <div class="menu-heading">
+        <h2 data-en="Explore JOJANA" data-de="JOJANA entdecken">Explore JOJANA</h2>
+        <button class="menu-close" onclick="toggleMenu()">×</button>
+    </div>
+
+    <a href="index.html" data-en="Home" data-de="Startseite">Home</a>
+    <a href="about.html" data-en="About Us" data-de="Über uns">About Us</a>
+    <a href="mission.html" data-en="Mission & Vision" data-de="Mission & Vision">Mission & Vision</a>
+    <a href="children.html" data-en="Who We Help" data-de="Wen wir unterstützen">Who We Help</a>
+    <a href="programmes.html" data-en="Our Programmes" data-de="Unsere Programme">Our Programmes</a>
+    <a href="activities.html" data-en="Activities" data-de="Aktivitäten">Activities</a>
+    <a href="donate.html" data-en="Donate" data-de="Spenden">Donate</a>
+    <a href="sponsor.html" data-en="Sponsor a Child" data-de="Kinderpatenschaft">Sponsor a Child</a>
+    <a href="involved.html" data-en="Get Involved" data-de="Mitmachen">Get Involved</a>
+    <a href="contact.html" data-en="Contact Us" data-de="Kontakt">Contact Us</a>
+</nav>
+
+<section class="hero">
+    <div>
+        <h1 data-en="Our Programmes" data-de="Unsere Programme">Our Programmes</h1>
+        <p data-en="Creating Opportunities. Building Brighter Futures."
+           data-de="Chancen schaffen. Eine bessere Zukunft gestalten.">
+           Creating Opportunities. Building Brighter Futures.
+        </p>
+    </div>
+</section>
+
+<main class="container">
+
+    <section class="intro">
+        <h2 class="section-title"
+            data-en="How We Hope to Make a Difference"
+            data-de="Wie wir etwas bewirken möchten">
+            How We Hope to Make a Difference
+        </h2>
+
+        <p data-en="JOJANA FOUNDATION is being established with the intention of developing practical programmes that respond to children's needs. Our planned approach focuses on care, opportunity, protection and personal development."
+           data-de="JOJANA FOUNDATION wird mit dem Ziel aufgebaut, praktische Programme zu entwickeln, die auf die Bedürfnisse von Kindern eingehen. Unser geplanter Ansatz konzentriert sich auf Fürsorge, Chancen, Schutz und persönliche Entwicklung.">
+           JOJANA FOUNDATION is being established with the intention of developing practical programmes that respond to children's needs. Our planned approach focuses on care, opportunity, protection and personal development.
+        </p>
+    </section>
+
+    <section class="programme-card">
+        <div class="photo">
+            <img src="images/education.jpg" alt="Photograph representing education">
+        </div>
+
+        <div>
+            <h3 data-en="Education and Learning"
+                data-de="Bildung und Lernen">
+                Education and Learning
+            </h3>
+
+            <p data-en="We hope to help children access quality education, learning materials and supportive learning environments. Our long-term intention is to encourage children to remain in school, develop their abilities and work towards completing their studies."
+               data-de="Wir möchten Kindern den Zugang zu guter Bildung, Lernmaterialien und unterstützenden Lernumgebungen ermöglichen. Langfristig möchten wir Kinder dabei unterstützen, die Schule regelmäßig zu besuchen, ihre Fähigkeiten zu entwickeln und ihre Ausbildung abzuschließen.">
+               We hope to help children access quality education, learning materials and supportive learning environments. Our long-term intention is to encourage children to remain in school, develop their abilities and work towards completing their studies.
+            </p>
+        </div>
+    </section>
+
+    <section class="programme-card">
+        <div class="photo">
+            <img src="images/healthcare.jpg" alt="Photograph representing healthcare">
+        </div>
+
+        <div>
+            <h3 data-en="Healthcare and Wellbeing"
+                data-de="Gesundheitsversorgung und Wohlbefinden">
+                Healthcare and Wellbeing
+            </h3>
+
+            <p data-en="We intend to promote access to appropriate healthcare, regular health assessments, hygiene education and emotional wellbeing support. We want children to grow in environments where their physical and emotional needs are taken seriously."
+               data-de="Wir möchten den Zugang zu angemessener Gesundheitsversorgung, regelmäßigen Gesundheitsuntersuchungen, Hygieneaufklärung und Unterstützung für das seelische Wohlbefinden fördern. Kinder sollen in einem Umfeld aufwachsen, in dem ihre körperlichen und emotionalen Bedürfnisse ernst genommen werden.">
+               We intend to promote access to appropriate healthcare, regular health assessments, hygiene education and emotional wellbeing support. We want children to grow in environments where their physical and emotional needs are taken seriously.
+            </p>
+        </div>
+    </section>
+
+    <section class="programme-card">
+        <div class="photo">
+            <img src="images/care-protection.jpg" alt="Photograph representing care and protection">
+        </div>
+
+        <div>
+            <h3 data-en="Child Care and Protection"
+                data-de="Kinderbetreuung und Kinderschutz">
+                Child Care and Protection
+            </h3>
+
+            <p data-en="Children deserve safe environments, responsible caregivers and protection from abuse, neglect and exploitation. We aim to develop clear safeguarding practices that put each child's safety, dignity and best interests first."
+               data-de="Kinder verdienen sichere Umgebungen, verantwortungsbewusste Betreuungspersonen und Schutz vor Missbrauch, Vernachlässigung und Ausbeutung. Wir möchten klare Kinderschutzmaßnahmen entwickeln, bei denen die Sicherheit, Würde und das Wohl jedes Kindes an erster Stelle stehen.">
+               Children deserve safe environments, responsible caregivers and protection from abuse, neglect and exploitation. We aim to develop clear safeguarding practices that put each child's safety, dignity and best interests first.
+            </p>
+        </div>
+    </section>
+
+    <section class="programme-card">
+        <div class="photo">
+            <img src="images/community-support.jpg" alt="Photograph representing support for basic needs">
+        </div>
+
+        <div>
+            <h3 data-en="Nutrition and Basic Needs"
+                data-de="Ernährung und Grundbedürfnisse">
+                Nutrition and Basic Needs
+            </h3>
+
+            <p data-en="We hope to support children's access to nutritious food, clean water, clothing and other essential daily needs. We recognise that good nutrition and a stable environment are important for healthy growth and learning."
+               data-de="Wir möchten den Zugang von Kindern zu nahrhaften Lebensmitteln, sauberem Wasser, Kleidung und anderen wichtigen Dingen des täglichen Lebens unterstützen. Wir wissen, dass gute Ernährung und ein stabiles Umfeld für gesundes Wachstum und Lernen wichtig sind.">
+               We hope to support children's access to nutritious food, clean water, clothing and other essential daily needs. We recognise that good nutrition and a stable environment are important for healthy growth and learning.
+            </p>
+        </div>
+    </section>
+
+    <section class="programme-card">
+        <div class="photo">
+            <img src="images/child-development.jpg" alt="Photograph representing child development">
+        </div>
+
+        <div>
+            <h3 data-en="Personal Growth and Development"
+                data-de="Persönliches Wachstum und Entwicklung">
+                Personal Growth and Development
+            </h3>
+
+            <p data-en="Every child has abilities, interests and potential worth developing. We hope to provide opportunities for creativity, confidence-building, communication, leadership, practical skills and discovering individual talents."
+               data-de="Jedes Kind besitzt Fähigkeiten, Interessen und Potenzial, die gefördert werden sollten. Wir möchten Möglichkeiten für Kreativität, Selbstvertrauen, Kommunikation, Führungsfähigkeiten, praktische Fertigkeiten und die Entdeckung individueller Talente schaffen.">
+               Every child has abilities, interests and potential worth developing. We hope to provide opportunities for creativity, confidence-building, communication, leadership, practical skills and discovering individual talents.
+            </p>
+        </div>
+    </section>
+
+    <section class="programme-card">
+        <div class="photo">
+            <img src="images/education-support.jpg" alt="Photograph representing family and community support">
+        </div>
+
+        <div>
+            <h3 data-en="Family and Community Support"
+                data-de="Unterstützung von Familien und Gemeinschaften">
+                Family and Community Support
+            </h3>
+
+            <p data-en="We hope to work with families and communities to identify children's needs and find appropriate ways to support them. Where safe and suitable, we want to strengthen family relationships and help children access opportunities without unnecessary separation from their families."
+               data-de="Wir möchten mit Familien und Gemeinschaften zusammenarbeiten, um die Bedürfnisse von Kindern zu erkennen und geeignete Unterstützungsmöglichkeiten zu finden. Wo es sicher und angemessen ist, möchten wir familiäre Beziehungen stärken und Kindern Chancen ermöglichen, ohne sie unnötig von ihren Familien zu trennen.">
+               We hope to work with families and communities to identify children's needs and find appropriate ways to support them. Where safe and suitable, we want to strengthen family relationships and help children access opportunities without unnecessary separation from their families.
+            </p>
+        </div>
+    </section>
+
+    <section class="notice">
+        <h3 data-en="Our Current Development Stage"
+            data-de="Unser aktueller Entwicklungsstand">
+            Our Current Development Stage
+        </h3>
+
+        <p data-en="JOJANA FOUNDATION is currently being established. The programmes described on this page represent our intentions and future plans. They are not yet operating, and their introduction will depend on appropriate registration, safeguarding arrangements, partnerships and available resources."
+           data-de="JOJANA FOUNDATION befindet sich derzeit im Aufbau. Die auf dieser Seite beschriebenen Programme stellen unsere Absichten und Zukunftspläne dar. Sie werden noch nicht durchgeführt. Ihre Einführung hängt von einer geeigneten Registrierung, Kinderschutzmaßnahmen, Partnerschaften und verfügbaren Ressourcen ab.">
+           JOJANA FOUNDATION is currently being established. The programmes described on this page represent our intentions and future plans. They are not yet operating, and their introduction will depend on appropriate registration, safeguarding arrangements, partnerships and available resources.
+        </p>
+    </section>
+
+</main>
+
+<footer>
+    <h3>JOJANA FOUNDATION</h3>
+    <p>Transforming Lives</p>
+    <p data-en="An initiative currently being established in Uganda."
+       data-de="Eine Initiative, die derzeit in Uganda aufgebaut wird.">
+       An initiative currently being established in Uganda.
+    </p>
+    <p>© 2026 JOJANA FOUNDATION</p>
+</footer>
+
+<script>
+let currentLanguage = "en";
+
+function toggleMenu() {
+    document.getElementById("mainMenu").classList.toggle("active");
+    document.getElementById("menuOverlay").classList.toggle("active");
+}
+
+function toggleLanguage() {
+    currentLanguage = currentLanguage === "en" ? "de" : "en";
+
+    document.querySelectorAll("[data-en]").forEach(element => {
+        element.textContent = element.getAttribute("data-" + currentLanguage);
+    });
+
+    document.getElementById("languageButton").textContent =
+        currentLanguage === "en" ? "Deutsch" : "English";
+
+    document.documentElement.lang = currentLanguage;
+}
+</script>
+
+</body>
+</html>

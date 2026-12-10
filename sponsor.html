@@ -1,0 +1,571 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sponsor a Child | JOJANA FOUNDATION</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: #263238;
+    line-height: 1.7;
+    background: white;
+}
+
+header {
+    background: #12345a;
+    color: white;
+    padding: 18px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-family: 'Poppins', sans-serif;
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.header-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+header button {
+    border: none;
+    cursor: pointer;
+    padding: 9px 14px;
+    border-radius: 6px;
+    font-weight: 700;
+}
+
+#languageButton {
+    background: #f8c642;
+    color: #12345a;
+}
+
+.menu-toggle {
+    background: transparent;
+    color: white;
+    font-size: 27px;
+}
+
+.menu-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 1100;
+    display: none;
+}
+
+.menu-overlay.active {
+    display: block;
+}
+
+.main-menu {
+    position: fixed;
+    top: 0;
+    right: -340px;
+    width: 320px;
+    max-width: 85%;
+    height: 100%;
+    background: white;
+    z-index: 1200;
+    padding: 25px;
+    transition: right 0.3s ease;
+    overflow-y: auto;
+}
+
+.main-menu.active {
+    right: 0;
+}
+
+.menu-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.menu-heading h2 {
+    color: #12345a;
+    font-family: 'Poppins', sans-serif;
+    font-size: 19px;
+}
+
+.menu-close {
+    background: none;
+    border: none;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.main-menu a {
+    display: block;
+    padding: 13px 5px;
+    color: #263238;
+    text-decoration: none;
+    border-bottom: 1px solid #eeeeee;
+    font-weight: 600;
+}
+
+.main-menu a:hover {
+    color: #e99b19;
+}
+
+.hero {
+    min-height: 440px;
+    background:
+        linear-gradient(rgba(8,35,62,0.65), rgba(8,35,62,0.65)),
+        url('images/sponsorship.jpg') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    padding: 70px 8%;
+}
+
+.hero-content {
+    max-width: 800px;
+}
+
+.hero h1 {
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(34px, 5vw, 55px);
+    line-height: 1.2;
+    margin-bottom: 18px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+.hero a {
+    display: inline-block;
+    background: #f8c642;
+    color: #12345a;
+    padding: 13px 25px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.intro {
+    max-width: 900px;
+    margin: auto;
+    padding: 65px 7% 30px;
+    text-align: center;
+}
+
+.intro h2 {
+    font-family: 'Poppins', sans-serif;
+    color: #12345a;
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.intro p {
+    color: #59666f;
+}
+
+.options {
+    padding: 35px 7% 70px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 28px;
+}
+
+.option-card {
+    border-radius: 13px;
+    overflow: hidden;
+    box-shadow: 0 5px 22px rgba(0,0,0,0.09);
+    transition: transform 0.3s ease;
+}
+
+.option-card:hover {
+    transform: translateY(-7px);
+}
+
+.option-card img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    display: block;
+}
+
+.option-content {
+    padding: 25px;
+}
+
+.option-content h3 {
+    font-family: 'Poppins', sans-serif;
+    color: #12345a;
+    margin-bottom: 12px;
+    font-size: 21px;
+}
+
+.option-content p {
+    color: #59666f;
+}
+
+.how-it-works {
+    background: #f1f6fa;
+    padding: 65px 8%;
+    text-align: center;
+}
+
+.how-it-works h2 {
+    color: #12345a;
+    font-family: 'Poppins', sans-serif;
+    font-size: 30px;
+    margin-bottom: 25px;
+}
+
+.steps {
+    max-width: 950px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 22px;
+}
+
+.step {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+}
+
+.step-number {
+    width: 42px;
+    height: 42px;
+    background: #f8c642;
+    color: #12345a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    margin: 0 auto 15px;
+    font-weight: 800;
+    font-size: 19px;
+}
+
+.step h3 {
+    color: #12345a;
+    margin-bottom: 9px;
+    font-family: 'Poppins', sans-serif;
+}
+
+.notice {
+    margin: 60px 7%;
+    padding: 30px;
+    border-left: 5px solid #f8c642;
+    background: #fff8e7;
+    border-radius: 8px;
+}
+
+.notice h2 {
+    color: #12345a;
+    font-family: 'Poppins', sans-serif;
+    margin-bottom: 10px;
+}
+
+.notice p {
+    color: #59666f;
+}
+
+.enquiry {
+    text-align: center;
+    padding: 50px 7% 75px;
+}
+
+.enquiry h2 {
+    color: #12345a;
+    font-family: 'Poppins', sans-serif;
+    font-size: 29px;
+    margin-bottom: 15px;
+}
+
+.enquiry p {
+    max-width: 750px;
+    margin: 0 auto 22px;
+    color: #59666f;
+}
+
+.enquiry a {
+    display: inline-block;
+    padding: 13px 25px;
+    background: #12345a;
+    color: white;
+    text-decoration: none;
+    border-radius: 7px;
+    font-weight: 700;
+}
+
+footer {
+    background: #12345a;
+    color: white;
+    text-align: center;
+    padding: 28px 7%;
+}
+
+footer p {
+    margin: 5px 0;
+}
+
+@media (max-width: 600px) {
+    .logo {
+        font-size: 17px;
+    }
+
+    .hero {
+        min-height: 370px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    .intro h2,
+    .how-it-works h2 {
+        font-size: 25px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">JOJANA FOUNDATION</div>
+    <div class="header-actions">
+        <button id="languageButton" onclick="toggleLanguage()">Deutsch</button>
+        <button class="menu-toggle" onclick="toggleMenu()" aria-label="Open menu">☰</button>
+    </div>
+</header>
+
+<div class="menu-overlay" id="menuOverlay" onclick="toggleMenu()"></div>
+
+<nav class="main-menu" id="mainMenu">
+    <div class="menu-heading">
+        <h2 data-en="Explore JOJANA" data-de="JOJANA entdecken">Explore JOJANA</h2>
+        <button class="menu-close" onclick="toggleMenu()">×</button>
+    </div>
+
+    <a href="index.html" data-en="Home" data-de="Startseite">Home</a>
+    <a href="about.html" data-en="About Us" data-de="Über uns">About Us</a>
+    <a href="mission.html" data-en="Mission & Vision" data-de="Mission & Vision">Mission & Vision</a>
+    <a href="children.html" data-en="Who We Help" data-de="Wen wir unterstützen">Who We Help</a>
+    <a href="programmes.html" data-en="Our Programmes" data-de="Unsere Programme">Our Programmes</a>
+    <a href="activities.html" data-en="Activities" data-de="Aktivitäten">Activities</a>
+    <a href="donate.html" data-en="Donate" data-de="Spenden">Donate</a>
+    <a href="sponsor.html" data-en="Sponsor a Child" data-de="Kinderpatenschaft">Sponsor a Child</a>
+    <a href="involved.html" data-en="Get Involved" data-de="Mitmachen">Get Involved</a>
+    <a href="contact.html" data-en="Contact Us" data-de="Kontakt">Contact Us</a>
+</nav>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1 data-en="Be Part of a Child's Journey"
+            data-de="Seien Sie Teil des Lebenswegs eines Kindes">
+            Be Part of a Child's Journey
+        </h1>
+
+        <p data-en="Your future support could help create opportunities for vulnerable children to learn, grow and build brighter futures."
+           data-de="Ihre zukünftige Unterstützung könnte dazu beitragen, Chancen für benachteiligte Kinder zu schaffen, damit sie lernen, wachsen und eine bessere Zukunft gestalten können.">
+            Your future support could help create opportunities for vulnerable children to learn, grow and build brighter futures.
+        </p>
+
+        <a href="#sponsorship" data-en="Explore Sponsorship" data-de="Patenschaft entdecken">Explore Sponsorship</a>
+    </div>
+</section>
+
+<section class="intro">
+    <h2 data-en="Every Child Deserves a Chance"
+        data-de="Jedes Kind verdient eine Chance">
+        Every Child Deserves a Chance
+    </h2>
+
+    <p data-en="We envision a future where children facing poverty, abandonment, neglect and other difficult circumstances can access care, education, protection and opportunities to develop their potential. Sponsorship is one way we hope to make this possible."
+       data-de="Wir stellen uns eine Zukunft vor, in der Kinder, die von Armut, Verlassenwerden, Vernachlässigung und anderen schwierigen Umständen betroffen sind, Zugang zu Betreuung, Bildung, Schutz und Möglichkeiten zur Entfaltung ihres Potenzials erhalten. Patenschaften sind eine Möglichkeit, wie wir dies ermöglichen möchten.">
+       We envision a future where children facing poverty, abandonment, neglect and other difficult circumstances can access care, education, protection and opportunities to develop their potential. Sponsorship is one way we hope to make this possible.
+    </p>
+</section>
+
+<section class="options" id="sponsorship">
+
+    <div class="option-card">
+        <img src="images/sponsorship.jpg" alt="Child sponsorship">
+        <div class="option-content">
+            <h3 data-en="Individual Child Sponsorship"
+                data-de="Individuelle Kinderpatenschaft">
+                Individual Child Sponsorship
+            </h3>
+
+            <p data-en="We plan to offer opportunities for a sponsor to support an individual child through areas such as education, healthcare, nutrition, clothing and personal development, according to the child's assessed needs."
+               data-de="Wir planen Möglichkeiten anzubieten, mit denen eine Patin oder ein Pate ein einzelnes Kind in Bereichen wie Bildung, Gesundheitsversorgung, Ernährung, Kleidung und persönlicher Entwicklung entsprechend dem festgestellten Bedarf unterstützen kann.">
+               We plan to offer opportunities for a sponsor to support an individual child through areas such as education, healthcare, nutrition, clothing and personal development, according to the child's assessed needs.
+            </p>
+        </div>
+    </div>
+
+    <div class="option-card">
+        <img src="images/education-support.jpg" alt="Education support">
+        <div class="option-content">
+            <h3 data-en="General Sponsorship"
+                data-de="Allgemeine Patenschaft">
+                General Sponsorship
+            </h3>
+
+            <p data-en="General sponsorship would contribute to shared needs such as learning materials, educational opportunities, healthcare, nutrition, safe accommodation and child development activities."
+               data-de="Allgemeine Patenschaften würden gemeinsame Bedürfnisse unterstützen, beispielsweise Lernmaterialien, Bildungsangebote, Gesundheitsversorgung, Ernährung, sichere Unterbringung und Aktivitäten zur kindlichen Entwicklung.">
+               General sponsorship would contribute to shared needs such as learning materials, educational opportunities, healthcare, nutrition, safe accommodation and child development activities.
+            </p>
+        </div>
+    </div>
+
+    <div class="option-card">
+        <img src="images/community-support.jpg" alt="Community support">
+        <div class="option-content">
+            <h3 data-en="Community and Family Support"
+                data-de="Unterstützung von Familien und Gemeinschaften">
+                Community and Family Support
+            </h3>
+
+            <p data-en="We also hope to support vulnerable children within their families and communities whenever this is safe and in their best interests, rather than assuming every child needs residential care."
+               data-de="Wir möchten benachteiligte Kinder auch innerhalb ihrer Familien und Gemeinschaften unterstützen, sofern dies sicher ist und ihrem Wohl dient, anstatt davon auszugehen, dass jedes Kind eine stationäre Betreuung benötigt.">
+               We also hope to support vulnerable children within their families and communities whenever this is safe and in their best interests, rather than assuming every child needs residential care.
+            </p>
+        </div>
+    </div>
+
+</section>
+
+<section class="how-it-works">
+    <h2 data-en="How Future Sponsorship May Work"
+        data-de="Wie zukünftige Patenschaften funktionieren könnten">
+        How Future Sponsorship May Work
+    </h2>
+
+    <div class="steps">
+
+        <div class="step">
+            <div class="step-number">1</div>
+            <h3 data-en="Express Interest" data-de="Interesse bekunden">Express Interest</h3>
+            <p data-en="An interested person contacts JOJANA FOUNDATION to learn about future sponsorship opportunities."
+               data-de="Interessierte Personen kontaktieren die JOJANA FOUNDATION, um mehr über zukünftige Patenschaftsmöglichkeiten zu erfahren.">
+               An interested person contacts JOJANA FOUNDATION to learn about future sponsorship opportunities.
+            </p>
+        </div>
+
+        <div class="step">
+            <div class="step-number">2</div>
+            <h3 data-en="Learn About the Programme" data-de="Das Programm kennenlernen">Learn About the Programme</h3>
+            <p data-en="The foundation will explain its sponsorship arrangements, responsibilities, safeguards and support priorities once established."
+               data-de="Die Stiftung wird ihre Patenschaftsregelungen, Verantwortlichkeiten, Schutzmaßnahmen und Unterstützungsprioritäten nach ihrer Gründung erläutern.">
+               The foundation will explain its sponsorship arrangements, responsibilities, safeguards and support priorities once established.
+            </p>
+        </div>
+
+        <div class="step">
+            <div class="step-number">3</div>
+            <h3 data-en="Agree on Support" data-de="Unterstützung vereinbaren">Agree on Support</h3>
+            <p data-en="Any future sponsorship will follow clear arrangements and approved financial procedures."
+               data-de="Jede zukünftige Patenschaft wird klaren Vereinbarungen und genehmigten Finanzverfahren folgen.">
+               Any future sponsorship will follow clear arrangements and approved financial procedures.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section class="notice">
+    <h2 data-en="Important Information"
+        data-de="Wichtige Informationen">
+        Important Information
+    </h2>
+
+    <p data-en="JOJANA FOUNDATION is currently being established. Individual child sponsorship and general sponsorship are planned opportunities, not active programmes at this stage. We are not currently accepting sponsorship payments or collecting donations through this website. Official sponsorship arrangements will be announced when the foundation is ready. Children's identities, photographs and personal information will be protected through appropriate safeguarding and consent procedures."
+       data-de="Die JOJANA FOUNDATION befindet sich derzeit im Aufbau. Individuelle Kinderpatenschaften und allgemeine Patenschaften sind geplante Möglichkeiten und derzeit noch keine aktiven Programme. Wir nehmen momentan keine Patenschaftszahlungen entgegen und sammeln keine Spenden über diese Website. Offizielle Patenschaftsregelungen werden bekannt gegeben, sobald die Stiftung bereit ist. Die Identität, Fotos und persönlichen Daten der Kinder werden durch angemessene Schutz- und Einwilligungsverfahren geschützt.">
+       JOJANA FOUNDATION is currently being established. Individual child sponsorship and general sponsorship are planned opportunities, not active programmes at this stage. We are not currently accepting sponsorship payments or collecting donations through this website. Official sponsorship arrangements will be announced when the foundation is ready. Children's identities, photographs and personal information will be protected through appropriate safeguarding and consent procedures.
+    </p>
+</section>
+
+<section class="enquiry">
+    <h2 data-en="Interested in Supporting Our Vision?"
+        data-de="Möchten Sie unsere Vision unterstützen?">
+        Interested in Supporting Our Vision?
+    </h2>
+
+    <p data-en="You can express your interest in future sponsorship or partnership opportunities. We welcome conversations with individuals and organisations who share our commitment to children's wellbeing."
+       data-de="Sie können Ihr Interesse an zukünftigen Patenschafts- oder Partnerschaftsmöglichkeiten bekunden. Wir freuen uns auf Gespräche mit Einzelpersonen und Organisationen, die unser Engagement für das Wohlergehen von Kindern teilen.">
+       You can express your interest in future sponsorship or partnership opportunities. We welcome conversations with individuals and organisations who share our commitment to children's wellbeing.
+    </p>
+
+    <a href="contact.html"
+       data-en="Contact JOJANA FOUNDATION"
+       data-de="JOJANA FOUNDATION kontaktieren">
+       Contact JOJANA FOUNDATION
+    </a>
+</section>
+
+<footer>
+    <p><strong>JOJANA FOUNDATION</strong></p>
+    <p data-en="Transforming Lives" data-de="Leben verändern">Transforming Lives</p>
+    <p data-en="An initiative currently being established in Uganda."
+       data-de="Eine Initiative, die derzeit in Uganda aufgebaut wird.">
+       An initiative currently being established in Uganda.
+    </p>
+    <p>© 2026 JOJANA FOUNDATION. <span data-en="All rights reserved." data-de="Alle Rechte vorbehalten.">All rights reserved.</span></p>
+</footer>
+
+<script>
+let currentLanguage = "en";
+
+function toggleMenu() {
+    document.getElementById("mainMenu").classList.toggle("active");
+    document.getElementById("menuOverlay").classList.toggle("active");
+}
+
+function toggleLanguage() {
+    currentLanguage = currentLanguage === "en" ? "de" : "en";
+
+    document.querySelectorAll("[data-en][data-de]").forEach(element => {
+        element.textContent = element.getAttribute("data-" + currentLanguage);
+    });
+
+    document.getElementById("languageButton").textContent =
+        currentLanguage === "en" ? "Deutsch" : "English";
+
+    document.documentElement.lang = currentLanguage;
+}
+</script>
+
+</body>
+</html>

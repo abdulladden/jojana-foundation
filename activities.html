@@ -1,0 +1,454 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Activities | JOJANA FOUNDATION</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: #263238;
+    background: #ffffff;
+    line-height: 1.7;
+}
+
+header {
+    background: #12345a;
+    color: white;
+    padding: 18px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-family: 'Poppins', sans-serif;
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.header-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+header button {
+    border: none;
+    cursor: pointer;
+    padding: 9px 14px;
+    border-radius: 6px;
+    font-weight: 700;
+}
+
+#languageButton {
+    background: #f8c642;
+    color: #12345a;
+}
+
+.menu-toggle {
+    background: transparent;
+    color: white;
+    font-size: 27px;
+}
+
+.menu-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 1100;
+    display: none;
+}
+
+.main-menu {
+    position: fixed;
+    top: 0;
+    right: -340px;
+    width: 320px;
+    max-width: 85%;
+    height: 100%;
+    background: white;
+    z-index: 1200;
+    padding: 25px;
+    transition: right 0.3s ease;
+    overflow-y: auto;
+}
+
+.main-menu.active {
+    right: 0;
+}
+
+.menu-overlay.active {
+    display: block;
+}
+
+.menu-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.menu-heading h2 {
+    color: #12345a;
+    font-family: 'Poppins', sans-serif;
+    font-size: 19px;
+}
+
+.menu-close {
+    background: none;
+    border: none;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.main-menu a {
+    display: block;
+    padding: 13px 5px;
+    color: #263238;
+    text-decoration: none;
+    border-bottom: 1px solid #eeeeee;
+    font-weight: 600;
+}
+
+.main-menu a:hover {
+    color: #e99b19;
+}
+
+.hero {
+    min-height: 430px;
+    background:
+        linear-gradient(rgba(8,35,62,0.65), rgba(8,35,62,0.65)),
+        url('images/children-dancing.jpg') center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 70px 8%;
+    color: white;
+}
+
+.hero-content {
+    max-width: 800px;
+}
+
+.hero h1 {
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(34px, 5vw, 55px);
+    line-height: 1.2;
+    margin-bottom: 18px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+.hero a {
+    display: inline-block;
+    background: #f8c642;
+    color: #12345a;
+    padding: 13px 25px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.intro {
+    max-width: 900px;
+    margin: auto;
+    padding: 65px 7% 30px;
+    text-align: center;
+}
+
+.intro h2 {
+    font-family: 'Poppins', sans-serif;
+    color: #12345a;
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.intro p {
+    color: #59666f;
+}
+
+.activities {
+    padding: 35px 7% 75px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 28px;
+}
+
+.activity-card {
+    background: white;
+    border-radius: 13px;
+    overflow: hidden;
+    box-shadow: 0 5px 22px rgba(0,0,0,0.09);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.activity-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.14);
+}
+
+.activity-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.activity-card:hover img {
+    transform: scale(1.04);
+}
+
+.activity-content {
+    padding: 23px;
+}
+
+.activity-content h3 {
+    font-family: 'Poppins', sans-serif;
+    color: #12345a;
+    margin-bottom: 10px;
+    font-size: 20px;
+}
+
+.activity-content p {
+    color: #59666f;
+}
+
+.note {
+    background: #f1f6fa;
+    margin: 0 7% 70px;
+    padding: 30px;
+    border-left: 5px solid #f8c642;
+    border-radius: 8px;
+}
+
+.note h2 {
+    font-family: 'Poppins', sans-serif;
+    color: #12345a;
+    margin-bottom: 10px;
+}
+
+footer {
+    background: #12345a;
+    color: white;
+    text-align: center;
+    padding: 28px 7%;
+}
+
+footer p {
+    margin: 5px 0;
+}
+
+@media (max-width: 600px) {
+    .logo {
+        font-size: 17px;
+    }
+
+    .hero {
+        min-height: 370px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    .intro h2 {
+        font-size: 25px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">JOJANA FOUNDATION</div>
+    <div class="header-actions">
+        <button id="languageButton" onclick="toggleLanguage()">Deutsch</button>
+        <button class="menu-toggle" onclick="toggleMenu()" aria-label="Open menu">☰</button>
+    </div>
+</header>
+
+<div class="menu-overlay" id="menuOverlay" onclick="toggleMenu()"></div>
+
+<nav class="main-menu" id="mainMenu">
+    <div class="menu-heading">
+        <h2 data-en="Explore JOJANA" data-de="JOJANA entdecken">Explore JOJANA</h2>
+        <button class="menu-close" onclick="toggleMenu()">×</button>
+    </div>
+
+    <a href="index.html" data-en="Home" data-de="Startseite">Home</a>
+    <a href="about.html" data-en="About Us" data-de="Über uns">About Us</a>
+    <a href="mission.html" data-en="Mission & Vision" data-de="Mission & Vision">Mission & Vision</a>
+    <a href="children.html" data-en="Who We Help" data-de="Wen wir unterstützen">Who We Help</a>
+    <a href="programmes.html" data-en="Our Programmes" data-de="Unsere Programme">Our Programmes</a>
+    <a href="activities.html" data-en="Activities" data-de="Aktivitäten">Activities</a>
+    <a href="donate.html" data-en="Donate" data-de="Spenden">Donate</a>
+    <a href="sponsor.html" data-en="Sponsor a Child" data-de="Kinderpatenschaft">Sponsor a Child</a>
+    <a href="involved.html" data-en="Get Involved" data-de="Mitmachen">Get Involved</a>
+    <a href="contact.html" data-en="Contact Us" data-de="Kontakt">Contact Us</a>
+</nav>
+
+<section class="hero">
+    <div class="hero-content">
+        <h1 data-en="Discover, Create and Grow Together"
+            data-de="Gemeinsam entdecken, gestalten und wachsen">
+            Discover, Create and Grow Together
+        </h1>
+        <p data-en="We envision activities that help children explore their talents, build confidence, celebrate culture and develop important life skills."
+           data-de="Wir möchten Aktivitäten anbieten, die Kindern helfen, ihre Talente zu entdecken, Selbstvertrauen aufzubauen, Kultur zu feiern und wichtige Lebenskompetenzen zu entwickeln.">
+            We envision activities that help children explore their talents, build confidence, celebrate culture and develop important life skills.
+        </p>
+        <a href="#activities" data-en="Explore Our Activities" data-de="Unsere Aktivitäten entdecken">Explore Our Activities</a>
+    </div>
+</section>
+
+<section class="intro">
+    <h2 data-en="A World of Opportunities" data-de="Eine Welt voller Möglichkeiten">A World of Opportunities</h2>
+    <p data-en="At JOJANA FOUNDATION, we believe every child deserves opportunities to learn, express themselves, discover their abilities and enjoy a meaningful childhood. The activities below are part of our planned approach to children's development."
+       data-de="Wir bei der JOJANA FOUNDATION glauben, dass jedes Kind Möglichkeiten verdient, zu lernen, sich auszudrücken, seine Fähigkeiten zu entdecken und eine erfüllte Kindheit zu erleben. Die folgenden Aktivitäten sind Teil unseres geplanten Ansatzes zur Förderung der kindlichen Entwicklung.">
+       At JOJANA FOUNDATION, we believe every child deserves opportunities to learn, express themselves, discover their abilities and enjoy a meaningful childhood. The activities below are part of our planned approach to children's development.
+    </p>
+</section>
+
+<section class="activities" id="activities">
+
+    <div class="activity-card">
+        <img src="images/cultural-activities.jpg" alt="Cultural activities">
+        <div class="activity-content">
+            <h3 data-en="Cultural Dancing" data-de="Traditioneller Tanz">Cultural Dancing</h3>
+            <p data-en="We hope to introduce children to Uganda's rich cultural heritage through traditional dances from Buganda, Acholi, Ankole, Busoga, Teso, Bakiga and other communities, followed by dances from across Africa."
+               data-de="Wir möchten Kindern durch traditionelle Tänze aus Buganda, Acholi, Ankole, Busoga, Teso, Bakiga und anderen Gemeinschaften das reiche kulturelle Erbe Ugandas näherbringen. Später sollen Tänze aus ganz Afrika folgen.">
+               We hope to introduce children to Uganda's rich cultural heritage through traditional dances from Buganda, Acholi, Ankole, Busoga, Teso, Bakiga and other communities, followed by dances from across Africa.
+            </p>
+        </div>
+    </div>
+
+    <div class="activity-card">
+        <img src="images/music-drama.jpg" alt="Music and drama">
+        <div class="activity-content">
+            <h3 data-en="Music, Singing and Drama" data-de="Musik, Gesang und Theater">Music, Singing and Drama</h3>
+            <p data-en="Children will be encouraged to explore singing, musical instruments, storytelling, drama and performance in a supportive environment."
+               data-de="Kinder sollen in einer unterstützenden Umgebung Gesang, Musikinstrumente, Geschichtenerzählen, Theater und Aufführungen entdecken können.">
+               Children will be encouraged to explore singing, musical instruments, storytelling, drama and performance in a supportive environment.
+            </p>
+        </div>
+    </div>
+
+    <div class="activity-card">
+        <img src="images/sports-games.jpg" alt="Sports and games">
+        <div class="activity-content">
+            <h3 data-en="Sports and Traditional Games" data-de="Sport und traditionelle Spiele">Sports and Traditional Games</h3>
+            <p data-en="Play, movement and age-appropriate sports can help children develop teamwork, confidence, coordination and healthy habits."
+               data-de="Spiel, Bewegung und altersgerechter Sport können Kindern helfen, Teamfähigkeit, Selbstvertrauen, Koordination und gesunde Gewohnheiten zu entwickeln.">
+               Play, movement and age-appropriate sports can help children develop teamwork, confidence, coordination and healthy habits.
+            </p>
+        </div>
+    </div>
+
+    <div class="activity-card">
+        <img src="images/arts-creativity.jpg" alt="Arts and creativity">
+        <div class="activity-content">
+            <h3 data-en="Arts and Creativity" data-de="Kunst und Kreativität">Arts and Creativity</h3>
+            <p data-en="Drawing, painting, crafts and creative projects will give children opportunities to express ideas, develop imagination and discover their talents."
+               data-de="Zeichnen, Malen, Basteln und kreative Projekte sollen Kindern ermöglichen, Ideen auszudrücken, ihre Fantasie zu entwickeln und ihre Talente zu entdecken.">
+               Drawing, painting, crafts and creative projects will give children opportunities to express ideas, develop imagination and discover their talents.
+            </p>
+        </div>
+    </div>
+
+    <div class="activity-card">
+        <img src="images/reading-learning.jpg" alt="Reading and learning">
+        <div class="activity-content">
+            <h3 data-en="Reading and Learning" data-de="Lesen und Lernen">Reading and Learning</h3>
+            <p data-en="Reading, educational games, language practice and guided learning activities will help children develop curiosity and a love of learning."
+               data-de="Lesen, Lernspiele, Sprachübungen und angeleitete Lernaktivitäten sollen die Neugier der Kinder und ihre Freude am Lernen fördern.">
+               Reading, educational games, language practice and guided learning activities will help children develop curiosity and a love of learning.
+            </p>
+        </div>
+    </div>
+
+    <div class="activity-card">
+        <img src="images/life-skills.jpg" alt="Life skills activities">
+        <div class="activity-content">
+            <h3 data-en="Life Skills and Personal Development" data-de="Lebenskompetenzen und persönliche Entwicklung">Life Skills and Personal Development</h3>
+            <p data-en="Age-appropriate activities will help children learn communication, cooperation, problem-solving, responsibility and respect for others."
+               data-de="Altersgerechte Aktivitäten sollen Kindern Kommunikation, Zusammenarbeit, Problemlösung, Verantwortungsbewusstsein und Respekt vor anderen vermitteln.">
+               Age-appropriate activities will help children learn communication, cooperation, problem-solving, responsibility and respect for others.
+            </p>
+        </div>
+    </div>
+
+</section>
+
+<section class="note">
+    <h2 data-en="Our Commitment" data-de="Unser Engagement">Our Commitment</h2>
+    <p data-en="JOJANA FOUNDATION is currently being established. These activities describe our plans and aspirations; they are not presented as programmes already operating. All future activities will be designed around children's safety, dignity, ages, abilities and individual needs."
+       data-de="Die JOJANA FOUNDATION befindet sich derzeit im Aufbau. Diese Aktivitäten beschreiben unsere Pläne und Ziele und werden nicht als bereits laufende Programme dargestellt. Alle zukünftigen Aktivitäten sollen auf Sicherheit, Würde, Alter, Fähigkeiten und individuelle Bedürfnisse der Kinder abgestimmt werden.">
+       JOJANA FOUNDATION is currently being established. These activities describe our plans and aspirations; they are not presented as programmes already operating. All future activities will be designed around children's safety, dignity, ages, abilities and individual needs.
+    </p>
+</section>
+
+<footer>
+    <p><strong>JOJANA FOUNDATION</strong></p>
+    <p data-en="Transforming Lives" data-de="Leben verändern">Transforming Lives</p>
+    <p data-en="An initiative currently being established in Uganda."
+       data-de="Eine Initiative, die derzeit in Uganda aufgebaut wird.">
+       An initiative currently being established in Uganda.
+    </p>
+    <p>© 2026 JOJANA FOUNDATION. <span data-en="All rights reserved." data-de="Alle Rechte vorbehalten.">All rights reserved.</span></p>
+</footer>
+
+<script>
+let currentLanguage = "en";
+
+function toggleMenu() {
+    document.getElementById("mainMenu").classList.toggle("active");
+    document.getElementById("menuOverlay").classList.toggle("active");
+}
+
+function toggleLanguage() {
+    currentLanguage = currentLanguage === "en" ? "de" : "en";
+
+    document.querySelectorAll("[data-en][data-de]").forEach(element => {
+        element.textContent = element.getAttribute("data-" + currentLanguage);
+    });
+
+    document.getElementById("languageButton").textContent =
+        currentLanguage === "en" ? "Deutsch" : "English";
+
+    document.documentElement.lang = currentLanguage;
+}
+</script>
+
+</body>
+</html>
